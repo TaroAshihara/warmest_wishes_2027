@@ -8,7 +8,7 @@
     <!-- OGP / SNS Share Metadata -->
     <meta property="og:type" content="website">
     <meta property="og:title" content="Season's Greetings 2027">
-    <meta property="og:description" content="Warmest Wishes for 2027 — Taro Ashihara / Yuki Ashihara">
+    <meta property="og:description" content="Joyeuses fêtes 2027 — Taro Ashihara / Yuki Ashihara">
     <meta property="og:url" content="https://taroashihara.github.io/warmest_wishes_2027/">
     <!-- TODO(2027): 2027年版画像確定後に og:image（推奨 1200x630）を設定 -->
     <meta name="twitter:card" content="summary_large_image">
@@ -16,23 +16,58 @@
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23882426'/%3E%3Cpath d='M12 20h40v24H12z' fill='%23FDFBF7' stroke='%23C5A059' stroke-width='2'/%3E%3Cpath d='M12 20l20 15 20-15' fill='none' stroke='%23C5A059' stroke-width='2'/%3E%3Ccircle cx='32' cy='34' r='4' fill='%23C5A059'/%3E%3C/svg%3E">
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Google Fonts (unused Italianno removed) -->
+    <!-- Google Fonts (EB Garamond for French heading, Cormorant Garamond for caption & signatures) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda+SC:opsz,wght@6..96,400..900&family=Cormorant+Garamond&family=Cinzel:wght@400;600&family=Great+Vibes&family=Noto+Serif+JP:wght@300;500&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda+SC:opsz,wght@6..96,400..900&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Cinzel:wght@400;600&family=Great+Vibes&family=Noto+Serif+JP:wght@300;500&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
     
     <style>
         /* Base Settings */
         :root {
-            /* --- 全体背景・イントロ画面 (Background & Intro Overlay) --- */
-            --bg-color: #ACD7E7;
-            --intro-bg-color: #882426;
+            /* =========================================================
+               フレンチシック基本カラーパレット (French Chic Base Palette)
+               ========================================================= */
+            --color-baby-pink-light: #F7D6D6;     /* ベビーピンク（明） */
+            --color-baby-pink: #F4C2C2;           /* ベビーピンク（基調） */
+            --color-baby-pink-soft: #EBBAC0;      /* ベビーピンク（白粉雪を引き立てる微濃トーン） */
+            --color-rouge-dior: #9E1B32;          /* ルージュディオール（クラシックレッド） */
+            --color-rouge-dior-bright: #B01E38;   /* ルージュディオール（明） */
+            --color-gris-dargent: #C0C5C9;        /* グリダルジャン（シルバーグレー） */
+            --color-gris-dargent-light: #D3D7DA;  /* グリダルジャン（明） */
+            --color-gris-perle-light: #EFEFEF;    /* グリペルル（パールグレー明） */
+            --color-gris-perle: #E5E7E9;          /* グリペルル（パールグレー基調） */
+            --color-gris-perle-soft: #D9DDE0;     /* グリペルル（白粉雪を引き立てる微濃トーン） */
+            --color-faux-blanc: #F8F7F4;          /* フォーブラン（オフホワイト） */
+            --color-faux-blanc-light: #FAF9F6;    /* フォーブラン（明） */
+            --color-warm-charcoal: #4A4545;       /* 上品なチャコールグレー（日本語本文） */
+            --color-warm-gray: #555050;           /* 柔らかなウォームグレー（仏語キャプション） */
 
-            /* --- 手紙領域配色 (Letter Area Theme - 2027年配色変更対象) --- */
-            --letter-frame-color: #b2ab90; /* カード表紙枠・見開き背景・封筒フラップ枠線 */
-            --border-blue-gray: var(--letter-frame-color); /* 後方互換エイリアス */
-            --card-white: #FDFBF7;         /* 手紙の紙面色・額縁マット色 */
-            --message-text-color: #555555; /* 見開きメッセージ本文色 */
+            /* =========================================================
+               第1希望テーマ：ベビーピンク基調（デフォルト）
+               ※ 代替案（グリペルル × フォーブラン）へ切り替えるには、
+                  <html> に data-theme="gris-perle" を付与するか、
+                  下の代替案コメントブロックを有効化してください。
+               ========================================================= */
+            /* --- 全体背景・イントロ画面 (Background & Intro Overlay) --- */
+            --bg-color: var(--color-baby-pink);
+            --bg-gradient: linear-gradient(
+                160deg,
+                var(--color-baby-pink-light) 0%,
+                var(--color-baby-pink) 52%,
+                var(--color-baby-pink-soft) 100%
+            );
+            --intro-bg-color: #8E192E; /* ルージュディオール系の気品ある深い赤 */
+            --sound-control-color: rgba(255, 255, 255, 0.88);
+            --sound-control-hover: #FFFFFF;
+
+            /* --- 手紙領域配色 (Letter Area Theme) --- */
+            --letter-frame-color: var(--color-gris-dargent);   /* カード表紙枠・見開き背景（旧カーキ→グリダルジャン） */
+            --envelope-edge-color: var(--color-gris-dargent);  /* 封筒フラップのエッジ（グリダルジャン） */
+            --border-blue-gray: var(--letter-frame-color);     /* 後方互換エイリアス */
+            --card-white: var(--color-faux-blanc-light);       /* 手紙の紙面色・額縁マット色（フォーブラン） */
+            --heading-color: var(--color-rouge-dior);          /* 見出し「Joyeuses fêtes」（ルージュディオール） */
+            --caption-text-color: var(--color-warm-gray);      /* 仏語キャプション色 */
+            --message-text-color: var(--color-warm-charcoal);  /* 日本語メッセージ本文色 */
 
             /* --- ゴールド装飾 (Gold Accents) --- */
             --gold: #C5A059;
@@ -42,9 +77,9 @@
             --gold-shimmer-highlight: #FFF5D6;
 
             /* --- 封筒配色 (Envelope Theme) --- */
-            --envelope-cream: #E8E2D2;     /* Smooth Beige for envelope */
+            --envelope-cream: #F3F1ED;     /* グリダルジャンと調和する上品なオフホワイト */
             --envelope-color: var(--envelope-cream);
-            --envelope-inner: #D8D2C2;     /* Slightly darker inside */
+            --envelope-inner: #E4E2DE;     /* Slightly darker inside */
             --flap-inner-color: var(--envelope-cream);
             --envelope-signature-color: var(--gold-dark);
 
@@ -69,17 +104,59 @@
 
             /* --- 画像設定 (2027年版: 1000x1442 を中央分割 -> 各 1000x721) --- */
             --image-half-aspect-ratio: 1000 / 721;
-            --img-half-h: calc(var(--card-h) * 0.54);
-            --frame-pad: calc(var(--card-h) * 0.028);
+            --img-half-h: calc(var(--card-h) * 0.48);
+            --frame-pad: calc(var(--card-h) * 0.026);
             --frame-border: max(1px, calc(var(--card-h) * 0.0055));
+            /* 額縁を含む画像外枠の幅（仏語キャプションを絵の右端に揃える基準） */
+            --frame-outer-w: calc(var(--img-half-h) * 1000 / 721 + var(--frame-pad) * 2 + var(--frame-border) * 2 + 2px);
             
             /* Paper Texture (SVG Noise) */
 --paper-texture: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 700 700' width='700' height='700' opacity='0.3'%3E%3Cdefs%3E%3Cfilter id='nnnoise-filter' x='-20%25' y='-20%25' width='140%25' height='140%25' filterUnits='objectBoundingBox' primitiveUnits='userSpaceOnUse' color-interpolation-filters='linearRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.1' numOctaves='4' seed='15' stitchTiles='stitch' x='0%25' y='0%25' width='100%25' height='100%25' result='turbulence'/%3E%3CfeSpecularLighting surfaceScale='6' specularConstant='2.3' specularExponent='20' lighting-color='%238b572a' x='0%25' y='0%25' width='100%25' height='100%25' in='turbulence' result='specularLighting'%3E%3CfeDistantLight azimuth='3' elevation='181'/%3E%3C/feSpecularLighting%3E%3CfeColorMatrix type='saturate' values='0' x='0%25' y='0%25' width='100%25' height='100%25' in='specularLighting' result='colormatrix'/%3E%3C/filter%3E%3C/defs%3E%3Crect width='100%25' height='100%25' fill='%238b572a' filter='url(%23nnnoise-filter)'/%3E%3C/svg%3E");        
         }
 
+        /* =========================================================
+           【代替案テーマ】グリペルル（Gris perle）× フォーブラン（Faux blanc）
+           使い方1：<html lang="ja" data-theme="gris-perle"> に変更するだけ
+           使い方2：下記のコメントアウト版 :root ブロックをアンコメントする
+           ========================================================= */
+        :root[data-theme="gris-perle"] {
+            --bg-color: var(--color-gris-perle);
+            --bg-gradient: linear-gradient(
+                160deg,
+                var(--color-gris-perle-light) 0%,
+                var(--color-gris-perle) 55%,
+                var(--color-gris-perle-soft) 100%
+            );
+            --intro-bg-color: #6E7276;                        /* 落ち着いたシルバーチャコール */
+            --letter-frame-color: var(--color-faux-blanc);    /* 旧カーキ部分 → フォーブラン */
+            --envelope-edge-color: var(--color-faux-blanc);   /* 封筒エッジ → フォーブラン */
+            --card-white: #F0F1F2;                            /* フォーブラン枠・文字を引き立てる極淡パール紙面 */
+            --heading-color: #7D7A76;                         /* フォーブラン基調に馴染みつつ視認性を保つ微調整色（純フォーブランは var(--color-faux-blanc)） */
+            --envelope-cream: #E2E5E8;                        /* グリペルル系封筒面（フォーブランエッジを際立たせる） */
+            --envelope-inner: #D4D8DC;
+            --sound-control-color: rgba(90, 94, 98, 0.78);
+            --sound-control-hover: #4A4545;
+        }
+
+        /* --- 代替案をコメントアウト解除だけで直接適用したい場合の参考ブロック ---
+        :root {
+            --bg-color: var(--color-gris-perle);
+            --bg-gradient: linear-gradient(160deg, #EFEFEF 0%, #E5E7E9 55%, #D9DDE0 100%);
+            --letter-frame-color: var(--color-faux-blanc);
+            --envelope-edge-color: var(--color-faux-blanc);
+            --card-white: #F0F1F2;
+            --heading-color: #7D7A76;  // または var(--color-faux-blanc) / var(--color-rouge-dior)
+            --envelope-cream: #E2E5E8;
+            --envelope-inner: #D4D8DC;
+        }
+        */
+
         body {
             font-family: 'Playfair Display', serif;
             background-color: var(--bg-color);
+            background-image: var(--bg-gradient);
+            min-height: 100vh;
+            min-height: 100dvh;
             color: #333;
             overflow: hidden; /* Prevent scroll */
             touch-action: manipulation;
@@ -174,7 +251,7 @@
 
         .envelope-lines {
             fill: none;
-            stroke: var(--border-blue-gray);
+            stroke: var(--envelope-edge-color);
             stroke-width: 12; /* Thick border */
             stroke-linejoin: round;
             stroke-linecap: round;
@@ -564,10 +641,11 @@
         .text-area-bottom {
             flex-grow: 1;
             display: flex;
+            flex-direction: column;
             align-items: center;
-            justify-content: center;
+            justify-content: flex-start;
             width: 100%;
-            padding-top: 5px;
+            padding-top: calc(var(--card-h) * 0.016);
             position: relative;
             z-index: 1; /* Ensure above white paper */
         }
@@ -750,6 +828,20 @@
             animation: shimmer 12s linear infinite;
         }
 
+        /* Inside Main Heading: Joyeuses fêtes (EB Garamond / Rouge Dior) */
+        .card-heading-inside {
+            font-family: 'EB Garamond', 'Cormorant Garamond', 'Garamond', serif;
+            font-size: calc(var(--card-w) * 0.088);
+            font-weight: 500;
+            letter-spacing: 0.04em;
+            line-height: 1.15;
+            white-space: nowrap;
+            text-align: center;
+            color: var(--heading-color);
+            margin: 0;
+            display: block;
+        }
+
         .separator-line {
             height: 1px;
             width: 90%;
@@ -859,24 +951,56 @@
             transition-delay: 2.6s; 
         }
 
-        /* Message Text Specific Styling */
+        /* French Artwork Caption (Right-aligned beneath the artwork frame) */
+        .artwork-caption {
+            font-family: 'Cormorant Garamond', 'Garamond', serif;
+            font-weight: 500;
+            font-style: italic;
+            font-size: calc(var(--card-w) * 0.0235);
+            color: var(--caption-text-color);
+            width: var(--frame-outer-w);
+            max-width: 82%;
+            text-align: right;
+            line-height: 1.25;
+            letter-spacing: 0.015em;
+            margin: 0;
+            flex-shrink: 0;
+        }
+
+        /* Message Text Specific Styling (Japanese message centered below caption) */
         .message-text {
-            font-family: 'Noto Serif JP', serif;
-            font-size: calc(var(--card-w) * 0.0215);
+            font-family: 'Yu Mincho', '游明朝', 'YuMincho', 'Noto Serif JP', serif;
+            font-size: calc(var(--card-w) * 0.0205);
             color: var(--message-text-color);
             text-align: center;
-            width: 84%;
-            line-height: 1.55;
+            width: 80%;
+            line-height: 1.58;
             font-feature-settings: "palt";
-            letter-spacing: -0.04em;
-            word-break: keep-all;
-            overflow-wrap: normal;
-            margin: 0; /* Handled by flex container */
+            letter-spacing: -0.02em;
+            word-break: normal;
+            overflow-wrap: break-word;
+            margin: auto 0;
+            padding-top: calc(var(--card-h) * 0.020);
+        }
+
+        .message-text p {
+            margin: 0;
+            text-wrap: balance; /* Prevent orphan trailing lines like "ました。" */
         }
 
         .message-greeting {
             display: block;
-            margin-top: calc(var(--card-h) * 0.032);
+            margin-top: calc(var(--card-h) * 0.020) !important;
+        }
+
+        /* Persistent Sound Button visibility on light themes */
+        #toggle-sound-btn {
+            color: var(--sound-control-color);
+            filter: drop-shadow(0 1px 3px rgba(0, 0, 0, 0.14));
+        }
+
+        #toggle-sound-btn:hover {
+            color: var(--sound-control-hover);
         }
 
         /* Snow Canvas */
@@ -964,7 +1088,7 @@
 
     <!-- Persistent Sound Control (Hidden initially) -->
     <div id="sound-control" class="fixed top-5 right-5 z-50 opacity-0 pointer-events-none transition-opacity duration-1000">
-        <button id="toggle-sound-btn" class="text-white/70 hover:text-white transition-colors p-2" aria-label="Toggle Sound">
+        <button id="toggle-sound-btn" class="transition-colors p-2" aria-label="Toggle Sound">
             <!-- Icon for Sound On (Speaker Wave) -->
             <svg id="icon-sound-on" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="w-6 h-6"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"></path></svg>
             <!-- Icon for Sound Off (Speaker X) -->
@@ -996,18 +1120,17 @@
                              <img src="img_2027_bottom.webp" width="1000" height="721" alt="Léonard Foujita Artwork Bottom">
                         </div>
 
-                        <!-- Text Wrapper for centering -->
+                        <!-- Text Wrapper: French Caption + Japanese Message -->
                         <div class="text-area-bottom">
-                            <!-- TODO(2027): メッセージ本文を2027年版に差し替え -->
-                            <p class="message-text">
-                               1961年、芦原義信と初子は叔父の藤田嗣治のパリのアトリエを訪れました。<br>
-    その際、太郎は叔父へ東京タワーの絵を描いて贈り、作品を交換するかたちで、<br>
-    本作をプレゼントされました。
-    <span class="message-greeting">
-        2027年が穏やかで輝きに満ちた1年になりますよう<br>
-        心よりお祈りいたします。
-    </span>
+                            <p class="artwork-caption">
+                                Hatsuko et Yoshinobu, en souvenir de Paris<br>
+                                Le 31 mars 1961<br>
+                                Léonard Foujita
                             </p>
+                            <div class="message-text">
+                                <p>1961年春、父・義信と母・初子が叔父の藤田嗣治のアトリエ（＝パリ14区・ カンパーニュ プルミエール通り21番地）を訪ねた折に「パリの思い出に」と書き添えて贈ってくれた絵に季節のご挨拶を託しました。</p>
+                                <p class="message-greeting">本年もお世話になり、心より御礼申し上げます。どうぞ穏やかな年の瀬をお過ごしください。</p>
+                            </div>
                         </div>
                     </div>
 
@@ -1046,8 +1169,8 @@
                             
                             <!-- Text Wrapper for centering -->
                             <div class="text-area-top">
-                                <div class="card-text-main">
-                                <span style="letter-spacing: -0.1em;">W</span>armest Wishes
+                                <div class="card-heading-inside">
+                                    Joyeuses fêtes
                                 </div>
                             </div>
 
@@ -1362,7 +1485,7 @@
                 if (this.y > height) this.reset();
             }
             draw() {
-                ctx.fillStyle = 'rgba(255, 255, 255, 0.8)';
+                ctx.fillStyle = 'rgba(255, 255, 255, 0.88)';
                 ctx.beginPath();
                 ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
                 ctx.fill();
