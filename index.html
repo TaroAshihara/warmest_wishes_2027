@@ -80,7 +80,7 @@
             --envelope-cream: #F3F1ED;     /* グリダルジャンと調和する上品なオフホワイト */
             --envelope-color: var(--envelope-cream);
             --envelope-inner: #E4E2DE;     /* Slightly darker inside */
-            --flap-inner-color: var(--envelope-cream);
+            --flap-inner-color: var(--envelope-inner);
             --envelope-signature-color: var(--gold-dark);
 
             /* --- レスポンシブ基準サイズ (B案: 縦長絵画向け・幅と高さの両制約で自動調整) --- */
@@ -277,7 +277,6 @@
             transform-origin: top;
             transition: transform 0.8s ease-in-out, z-index 0s linear 0.4s;
             z-index: 20; /* Initially above card */
-            filter: drop-shadow(0 5px 10px rgba(0,0,0,0.1));
             pointer-events: none;
             transform: translateZ(1px); /* Ensure it sits in front of body */
             transform-style: preserve-3d; /* Enable double-sided support */
@@ -297,12 +296,25 @@
 
         .flap-outer {
             z-index: 2;
-            transform: rotateX(0deg);
+            transform: rotateX(0deg) translateZ(0.5px);
+        }
+
+        .flap-outer svg {
+            filter: drop-shadow(0 5px 10px rgba(0,0,0,0.1));
         }
 
         .flap-inner {
             z-index: 1;
-            transform: rotateX(180deg);
+            transform: rotateY(180deg) translateZ(0.5px);
+        }
+
+        .flap-inner-paper {
+            width: 100%;
+            height: 100%;
+            background-color: var(--flap-inner-color);
+            background-image: var(--paper-texture);
+            clip-path: polygon(0 0, 50% 100%, 100% 0);
+            -webkit-clip-path: polygon(0 0, 50% 100%, 100% 0);
         }
 
         /* SVG styles for flap */
@@ -536,7 +548,7 @@
             justify-content: flex-start;
             
             /* Proportional padding from top to keep header balanced */
-            padding-top: calc(var(--card-h) * 0.065); 
+            padding-top: calc(var(--card-h) * 0.072); 
             
             align-items: center;
             box-shadow: none; /* Remove shadow to blend with lower part at hinge */
@@ -590,7 +602,7 @@
             justify-content: flex-end;
             
             /* Proportional padding from bottom to keep message balanced */
-            padding-bottom: calc(var(--card-h) * 0.070);
+            padding-bottom: calc(var(--card-h) * 0.082);
             
             align-items: center;
             /* border: 1px solid #ddd; <- Removed border to prevent seam line */
@@ -633,7 +645,7 @@
             align-items: center;
             justify-content: center;
             width: 100%;
-            padding-bottom: 5px;
+            padding-bottom: calc(var(--card-h) * 0.010);
             position: relative;
             z-index: 1; /* Ensure above white paper */
         }
@@ -645,7 +657,7 @@
             align-items: center;
             justify-content: flex-start;
             width: 100%;
-            padding-top: calc(var(--card-h) * 0.016);
+            padding-top: calc(var(--card-h) * 0.012);
             position: relative;
             z-index: 1; /* Ensure above white paper */
         }
@@ -956,41 +968,43 @@
             font-family: 'Cormorant Garamond', 'Garamond', serif;
             font-weight: 500;
             font-style: italic;
-            font-size: calc(var(--card-w) * 0.0235);
+            font-size: calc(var(--card-w) * 0.0185);
             color: var(--caption-text-color);
             width: var(--frame-outer-w);
             max-width: 82%;
             text-align: right;
-            line-height: 1.25;
+            line-height: 1.22;
             letter-spacing: 0.015em;
             margin: 0;
             flex-shrink: 0;
         }
 
-        /* Message Text Specific Styling (Japanese message centered below caption) */
+        /* Message Text Specific Styling (Japanese message centered below caption, 5 lines) */
         .message-text {
             font-family: 'Yu Mincho', '游明朝', 'YuMincho', 'Noto Serif JP', serif;
             font-size: calc(var(--card-w) * 0.0205);
             color: var(--message-text-color);
             text-align: center;
-            width: 80%;
-            line-height: 1.58;
+            width: 86%;
+            line-height: 1.56;
             font-feature-settings: "palt";
             letter-spacing: -0.02em;
-            word-break: normal;
-            overflow-wrap: break-word;
             margin: auto 0;
-            padding-top: calc(var(--card-h) * 0.020);
+            padding-top: calc(var(--card-h) * 0.012);
         }
 
         .message-text p {
             margin: 0;
-            text-wrap: balance; /* Prevent orphan trailing lines like "ました。" */
+        }
+
+        .message-line {
+            display: block;
+            white-space: nowrap;
         }
 
         .message-greeting {
             display: block;
-            margin-top: calc(var(--card-h) * 0.020) !important;
+            margin-top: calc(var(--card-h) * 0.018) !important;
         }
 
         /* Persistent Sound Button visibility on light themes */
@@ -1128,8 +1142,15 @@
                                 Léonard Foujita
                             </p>
                             <div class="message-text">
-                                <p>1961年春、父・義信と母・初子が叔父の藤田嗣治のアトリエ（＝パリ14区・ カンパーニュ プルミエール通り21番地）を訪ねた折に「パリの思い出に」と書き添えて贈ってくれた絵に季節のご挨拶を託しました。</p>
-                                <p class="message-greeting">本年もお世話になり、心より御礼申し上げます。どうぞ穏やかな年の瀬をお過ごしください。</p>
+                                <p>
+                                    <span class="message-line">1961年春、父・義信と母・初子が叔父の藤田嗣治のアトリエ</span>
+                                    <span class="message-line">（＝パリ14区・ カンパーニュ プルミエール通り21番地）を訪ねた折に</span>
+                                    <span class="message-line">「パリの思い出に」と書き添えて贈ってくれた絵に季節のご挨拶を託しました。</span>
+                                </p>
+                                <p class="message-greeting">
+                                    <span class="message-line">本年もお世話になり、心より御礼申し上げます。</span>
+                                    <span class="message-line">どうぞ穏やかな年の瀬をお過ごしください。</span>
+                                </p>
                             </div>
                         </div>
                     </div>
@@ -1223,10 +1244,7 @@
                     </div>
                 </div>
                 <div class="flap-content flap-inner">
-                    <svg viewBox="0 0 500 181" preserveAspectRatio="none">
-                        <!-- Shape Fill Only -->
-                        <path class="envelope-shape" d="M 0 0 L 250 181 L 500 0 Z"></path>
-                    </svg>
+                    <div class="flap-inner-paper"></div>
                 </div>
             </div>
         </div>
