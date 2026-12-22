@@ -25,7 +25,7 @@
         rel="stylesheet">
     <!-- Card & Envelope fonts (only exact weights/styles used) -->
     <link
-        href="https://fonts.googleapis.com/css2?family=Bodoni+Moda+SC:wght@400&family=Cormorant+Garamond:ital,wght@0,400;1,500&family=EB+Garamond:wght@500&family=Great+Vibes&family=Noto+Serif+JP:wght@400&display=swap"
+        href="https://fonts.googleapis.com/css2?family=Bodoni+Moda+SC:wght@400&family=Cormorant+Garamond:ital,wght@0,400;1,500&family=EB+Garamond:wght@400;500&family=Great+Vibes&family=Noto+Serif+JP:wght@400&display=swap"
         rel="stylesheet">
 
     <style>
@@ -285,6 +285,12 @@
             transform: translateY(0) rotateX(0);
         }
 
+        .envelope-wrapper.animate-out {
+            opacity: 1;
+            transform: translateY(-120vh) rotateX(20deg);
+            transition: transform 2.5s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+
         .envelope-body {
             position: absolute;
             bottom: 0;
@@ -513,6 +519,13 @@
             /* GPU Assist */
         }
 
+        .card-container.putting-back {
+            /* Reverse of pullOutCard: lift above envelope, move behind pocket, slide back inside */
+            transition: none;
+            animation: putBackCard 2.5s forwards;
+            will-change: transform;
+        }
+
         /* State after animation finishes: Ready for interaction */
         .card-container.interactive {
             animation: none;
@@ -550,6 +563,35 @@
                 bottom: 50%;
                 z-index: 50;
                 /* Keep in front */
+            }
+        }
+
+        @keyframes putBackCard {
+            0% {
+                transform: translateX(-50%) translateY(50%) translateZ(50px);
+                bottom: 50%;
+                z-index: 50;
+            }
+
+            40% {
+                transform: translateX(-50%) translateY(-120%) translateZ(25px);
+                z-index: 50;
+            }
+
+            59% {
+                z-index: 50;
+            }
+
+            60% {
+                transform: translateX(-50%) translateY(-120%) translateZ(-5px);
+                z-index: 5;
+                /* Switch behind envelope body before sliding into pocket */
+            }
+
+            100% {
+                transform: translateX(-50%) translateY(0) translateZ(-5px);
+                bottom: calc(var(--envelope-h) * 0.015);
+                z-index: 5;
             }
         }
 
@@ -1118,14 +1160,65 @@
             margin-top: calc(var(--card-h) * 0.018) !important;
         }
 
-        /* Persistent Sound Button visibility on light themes */
-        #toggle-sound-btn {
+        /* English Message Typography */
+        .message-text[data-lang="en"] {
+            font-family: 'EB Garamond', 'Cormorant Garamond', 'Garamond', serif;
+            font-size: calc(var(--card-w) * 0.0235);
+            width: 80%;
+            line-height: 1.48;
+            letter-spacing: 0.01em;
+            font-feature-settings: normal;
+        }
+
+        .message-text[data-lang="en"] p {
+            text-wrap: balance;
+        }
+
+        .message-text[data-lang="en"] .message-greeting {
+            margin-top: calc(var(--card-h) * 0.020) !important;
+        }
+
+        /* Persistent Top-Right Controls visibility on light themes */
+        #toggle-sound-btn,
+        #toggle-lang-btn {
             color: var(--sound-control-color);
             filter: drop-shadow(0 1px 3px rgba(0, 0, 0, 0.14));
         }
 
-        #toggle-sound-btn:hover {
+        #toggle-sound-btn:hover,
+        #toggle-lang-btn:hover {
             color: var(--sound-control-hover);
+        }
+
+        #toggle-sound-btn:focus-visible,
+        #toggle-lang-btn:focus-visible {
+            outline: 1.5px solid var(--sound-control-hover);
+            outline-offset: 2px;
+        }
+
+        #toggle-lang-btn {
+            font-family: 'Cinzel', serif;
+            font-size: 0.8rem;
+            font-weight: 400;
+            letter-spacing: 0.14em;
+            line-height: 1;
+            min-width: 52px;
+            min-height: 32px;
+            border: 1px solid currentColor;
+            border-color: color-mix(in srgb, currentColor 55%, transparent);
+            border-radius: 2px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0 0.65rem;
+            background: transparent;
+            cursor: pointer;
+            transition: color 0.25s ease, border-color 0.25s ease, background-color 0.25s ease;
+        }
+
+        #toggle-lang-btn:hover {
+            border-color: currentColor;
+            background-color: rgba(255, 255, 255, 0.14);
         }
 
         /* Snow Canvas */
@@ -1223,26 +1316,35 @@
         </div>
     </div>
 
-    <!-- Persistent Sound Control (Hidden initially) -->
-    <div id="sound-control"
-        class="fixed top-5 right-5 z-50 opacity-0 pointer-events-none transition-opacity duration-1000">
-        <button id="toggle-sound-btn" class="transition-colors p-2" aria-label="Toggle Sound">
-            <!-- Icon for Sound On (Speaker Wave) -->
-            <svg id="icon-sound-on" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
-                fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"
-                class="w-6 h-6">
-                <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
-                <path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"></path>
-            </svg>
-            <!-- Icon for Sound Off (Speaker X) -->
-            <svg id="icon-sound-off" class="hidden w-6 h-6" xmlns="http://www.w3.org/2000/svg" width="24" height="24"
-                viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
-                stroke-linejoin="round">
-                <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
-                <line x1="23" y1="9" x2="17" y2="15"></line>
-                <line x1="17" y1="9" x2="23" y2="15"></line>
-            </svg>
-        </button>
+    <!-- Persistent Top-Right Controls (Hidden initially) -->
+    <div id="top-controls" class="fixed top-5 right-5 z-50 flex items-center gap-2">
+        <!-- Language Switch Control (Shown when letter opens) -->
+        <div id="lang-control" class="opacity-0 pointer-events-none transition-opacity duration-1000">
+            <button id="toggle-lang-btn" type="button" aria-label="Switch to English" disabled>
+                ENG
+            </button>
+        </div>
+
+        <!-- Sound Control -->
+        <div id="sound-control" class="opacity-0 pointer-events-none transition-opacity duration-1000">
+            <button id="toggle-sound-btn" type="button" class="transition-colors p-2" aria-label="Toggle Sound">
+                <!-- Icon for Sound On (Speaker Wave) -->
+                <svg id="icon-sound-on" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                    fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"
+                    class="w-6 h-6">
+                    <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                    <path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+                </svg>
+                <!-- Icon for Sound Off (Speaker X) -->
+                <svg id="icon-sound-off" class="hidden w-6 h-6" xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+                    viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                    stroke-linejoin="round">
+                    <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                    <line x1="23" y1="9" x2="17" y2="15"></line>
+                    <line x1="17" y1="9" x2="23" y2="15"></line>
+                </svg>
+            </button>
+        </div>
     </div>
 
     <!-- Background Music -->
@@ -1277,16 +1379,28 @@
                                 Le 31 mars 1961<br>
                                 Léonard Foujita
                             </p>
-                            <div class="message-text">
-                                <p>
-                                    <span class="message-line">1961年春、父・義信と母・初子が叔父の藤田嗣治のアトリエ</span>
-                                    <span class="message-line">（パリ14区・ カンパーニュ プルミエール通り21番地）を訪ねた折に</span>
-                                    <span class="message-line">「パリの思い出に」と書き添えて贈ってくれた絵に季節のご挨拶を託しました。</span>
-                                </p>
-                                <p class="message-greeting">
-                                    <span class="message-line">本年もお世話になり、心より御礼申し上げます。</span>
-                                    <span class="message-line">どうぞ穏やかな年の瀬をお過ごしください。</span>
-                                </p>
+                            <div class="message-text" id="message-text" data-lang="ja">
+                                <div class="message-content" id="message-ja">
+                                    <p>
+                                        <span class="message-line">1961年春、父・義信と母・初子が叔父の藤田嗣治のアトリエ</span>
+                                        <span class="message-line">（パリ14区・ カンパーニュ プルミエール通り21番地）を訪ねた折に</span>
+                                        <span class="message-line">「パリの思い出に」と書き添えて贈ってくれた絵に季節のご挨拶を託しました。</span>
+                                    </p>
+                                    <p class="message-greeting">
+                                        <span class="message-line">本年もお世話になり、心より御礼申し上げます。</span>
+                                        <span class="message-line">どうぞ穏やかな年の瀬をお過ごしください。</span>
+                                    </p>
+                                </div>
+                                <div class="message-content" id="message-en" lang="en" hidden>
+                                    <p>
+                                        In the spring of 1961, my parents, Hatsuko and Yoshinobu, visited my great-uncle
+                                        Léonard Foujita at his studio in Paris. He gave them this drawing, inscribed "en
+                                        souvenir de Paris" ("in remembrance of Paris").
+                                    </p>
+                                    <p class="message-greeting">
+                                        We wish you a peaceful holiday season.
+                                    </p>
+                                </div>
                             </div>
                         </div>
                     </div>
@@ -1389,9 +1503,22 @@
     </div>
 
     <script>
-        // --- Configuration ---
-        // --- Configuration ---
+        // --- Configuration & State ---
         let isCardOpen = false;
+        let currentLang = 'ja';
+        let isAnimating = false;
+        let sequenceTimers = [];
+
+        function scheduleStep(fn, delay) {
+            const id = setTimeout(fn, delay);
+            sequenceTimers.push(id);
+            return id;
+        }
+
+        function clearScheduledSteps() {
+            sequenceTimers.forEach(id => clearTimeout(id));
+            sequenceTimers = [];
+        }
 
         // --- Preload Assets ---
         function preloadAssets() {
@@ -1425,12 +1552,17 @@
         const cardUpper = document.getElementById('card-upper');
         const seal = document.querySelector('.envelope-seal');
 
-        const bgm = document.getElementById('bgm'); // Assuming an audio element with id="bgm" will be added
+        const bgm = document.getElementById('bgm');
         const loginBtn = document.getElementById('login-btn');
         const soundControl = document.getElementById('sound-control');
         const toggleSoundBtn = document.getElementById('toggle-sound-btn');
         const iconSoundOn = document.getElementById('icon-sound-on');
         const iconSoundOff = document.getElementById('icon-sound-off');
+        const langControl = document.getElementById('lang-control');
+        const toggleLangBtn = document.getElementById('toggle-lang-btn');
+        const messageText = document.getElementById('message-text');
+        const messageJa = document.getElementById('message-ja');
+        const messageEn = document.getElementById('message-en');
 
         // Landing Page Elements
         const landingSoundToggle = document.getElementById('landing-sound-toggle');
@@ -1497,23 +1629,177 @@
             }
         }
 
+        // --- Language Control Logic ---
+        function setLangControlVisible(visible) {
+            if (!langControl || !toggleLangBtn) return;
+            if (visible) {
+                langControl.classList.remove('opacity-0', 'pointer-events-none');
+                toggleLangBtn.disabled = false;
+            } else {
+                langControl.classList.add('opacity-0', 'pointer-events-none');
+                toggleLangBtn.disabled = true;
+            }
+        }
+
+        function applyLanguage(lang) {
+            currentLang = lang;
+            document.documentElement.lang = lang;
+            if (messageText) messageText.dataset.lang = lang;
+
+            const isEn = lang === 'en';
+            if (messageJa) messageJa.hidden = isEn;
+            if (messageEn) messageEn.hidden = !isEn;
+
+            if (toggleLangBtn) {
+                toggleLangBtn.textContent = isEn ? 'JPN' : 'ENG';
+                toggleLangBtn.setAttribute(
+                    'aria-label',
+                    isEn ? '日本語に切り替え' : 'Switch to English'
+                );
+            }
+        }
+
+        if (toggleLangBtn) {
+            toggleLangBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                if (isAnimating) return;
+                const nextLang = currentLang === 'ja' ? 'en' : 'ja';
+                switchLanguage(nextLang);
+            });
+        }
+
         // --- Event Listeners ---
         loginBtn.addEventListener('click', () => {
             startExperience();
         });
 
-        // --- Animation Sequence ---
+        // --- Reusable Open Animation Sequence ---
+        function runOpenSequence(initialDelay = 0) {
+            isAnimating = true;
+
+            // 1. Fly in Envelope (2.5s)
+            scheduleStep(() => {
+                envelope.classList.add('animate-in');
+            }, initialDelay);
+
+            // 2. Fade Out Seal (Wait for envelope to arrive: +2500ms, duration 1.0s)
+            scheduleStep(() => {
+                if (seal) seal.classList.add('fade-out');
+            }, initialDelay + 2500);
+
+            // 3. Open Flap (After seal fades: +3500ms, duration 0.8s)
+            scheduleStep(() => {
+                flap.classList.add('open');
+            }, initialDelay + 3500);
+
+            // 4. Pull out Card (+4500ms, duration 2.5s)
+            scheduleStep(() => {
+                cardContainer.classList.add('pulled-out');
+            }, initialDelay + 4500);
+
+            // Wait for pull out to finish (+7000ms)
+            scheduleStep(() => {
+                // Temporarily disable transition to prevent Safari from interpolating from base state
+                cardContainer.style.transition = 'none';
+
+                cardContainer.classList.remove('pulled-out');
+                cardContainer.classList.add('interactive');
+
+                // Force reflow
+                void cardContainer.offsetWidth;
+
+                // Restore transition
+                cardContainer.style.transition = '';
+            }, initialDelay + 7000);
+
+            // 5. Open Card (+7500ms, duration 2.5s; inner content fades in at +2.6s)
+            scheduleStep(() => {
+                if (!isCardOpen) {
+                    toggleCard();
+                }
+            }, initialDelay + 7500);
+
+            // 6. Reveal language switch button as letter content fades in (+10100ms)
+            scheduleStep(() => {
+                isAnimating = false;
+                setLangControlVisible(true);
+            }, initialDelay + 10100);
+        }
+
+        // --- Language Switch Sequence (Put back -> Lift up -> Replay from start) ---
+        function switchLanguage(nextLang) {
+            clearScheduledSteps();
+            isAnimating = true;
+            setLangControlVisible(false);
+
+            // 1. Close card if currently open (2.5s)
+            let closeDelay = 300;
+            if (isCardOpen) {
+                toggleCard();
+                closeDelay = 2700;
+            }
+
+            // 2. Slide card back into envelope (2.5s)
+            scheduleStep(() => {
+                cardContainer.classList.remove('interactive');
+                cardContainer.classList.add('putting-back');
+            }, closeDelay);
+
+            // 3. Settle card inside envelope pocket
+            scheduleStep(() => {
+                cardContainer.style.transition = 'none';
+                cardContainer.classList.remove('putting-back');
+                void cardContainer.offsetWidth;
+                cardContainer.style.transition = '';
+            }, closeDelay + 2500);
+
+            // 4. Close envelope flap (0.8s)
+            scheduleStep(() => {
+                flap.classList.remove('open');
+            }, closeDelay + 2800);
+
+            // 5. Lift envelope up out of viewport (2.5s)
+            scheduleStep(() => {
+                envelope.classList.remove('animate-in');
+                envelope.classList.add('animate-out');
+            }, closeDelay + 4000);
+
+            // 6. Swap language & reset off-screen envelope + wax seal
+            scheduleStep(() => {
+                applyLanguage(nextLang);
+
+                envelope.style.transition = 'none';
+                envelope.classList.remove('animate-out');
+                void envelope.offsetWidth;
+                envelope.style.transition = '';
+
+                if (seal) {
+                    seal.style.transition = 'none';
+                    seal.classList.remove('fade-out');
+                    void seal.offsetWidth;
+                    seal.style.transition = '';
+                }
+            }, closeDelay + 6600);
+
+            // 7. Replay full opening animation from start
+            scheduleStep(() => {
+                runOpenSequence(0);
+            }, closeDelay + 7100);
+        }
+
+        // --- Initial Animation Sequence ---
         function startExperience() {
             const overlay = document.getElementById('login-overlay');
+            applyLanguage('ja');
+            setLangControlVisible(false);
+            clearScheduledSteps();
 
             // 1. Fade out Login Overlay smoothly
-            // Ensure transition class is present (it is in CSS: transition: opacity 1s)
-            // We'll extend duration slightly for elegance if needed via inline or rely on CSS
             overlay.style.transition = 'opacity 1.5s ease-in-out';
             overlay.style.opacity = '0';
 
             // Remove from DOM after fade completes
-            setTimeout(() => {
+            scheduleStep(() => {
                 overlay.style.display = 'none';
 
                 // Show Sound Control after overlay is gone
@@ -1527,7 +1813,7 @@
                 bgm.muted = isMuted;
 
                 // Sync persistent icon
-                updateSoundIcon(); // Changed from updatePersistentSoundIcon to updateSoundIcon
+                updateSoundIcon();
 
                 bgm.play().then(() => {
                     // Playback started
@@ -1535,52 +1821,12 @@
                     console.log("Audio play failed", error);
                     isMuted = true;
                     bgm.muted = true;
-                    updateSoundIcon(); // Changed from updatePersistentSoundIcon to updateSoundIcon
+                    updateSoundIcon();
                 });
             }
 
-            // 2. Fly in Envelope (Wait for overlay to fade out completely + pause)
-            // Overlay fade: 1500ms. Enter envelope at 2000ms.
-            setTimeout(() => {
-                envelope.classList.add('animate-in');
-            }, 2000);
-
-            // 3. Fade Out Seal (Wait for envelope to arrive 2000+2500=4500)
-            setTimeout(() => {
-                if (seal) seal.classList.add('fade-out');
-            }, 4500);
-
-            // 4. Open Flap (After seal fades)
-            // Wait 1s for fade (4500+1000=5500)
-            setTimeout(() => {
-                flap.classList.add('open');
-            }, 5500);
-
-            // 5. Pull out Card
-            // Shifted by +500ms from previous 6000
-            setTimeout(() => {
-                cardContainer.classList.add('pulled-out');
-            }, 6500);
-
-            // Wait for pull out to finish (6500 start + 2500 duration = 9000ms total)
-            setTimeout(() => {
-                // Temporarily disable transition to prevent Safari from interpolating from base state
-                cardContainer.style.transition = 'none';
-
-                cardContainer.classList.remove('pulled-out');
-                cardContainer.classList.add('interactive');
-
-                // Force reflow
-                void cardContainer.offsetWidth;
-
-                // Restore transition
-                cardContainer.style.transition = '';
-            }, 9000);
-
-            // 6. Open Card (First Time)
-            setTimeout(() => {
-                toggleCard();
-            }, 9500);
+            // 2. Fly in Envelope (Wait for overlay to fade out completely + pause = 2000ms)
+            runOpenSequence(2000);
         }
 
         // --- Card Interaction ---
@@ -1596,6 +1842,7 @@
 
         // Click handler for card
         cardContainer.addEventListener('click', (e) => {
+            if (isAnimating) return;
             // Only allow interaction if the card is ready (has interactive class)
             // or if we clicked while it was already open/transitioning
             if (cardContainer.classList.contains('interactive') || cardContainer.classList.contains('card-open')) {
