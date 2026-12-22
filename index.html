@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="ja">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -8,76 +9,204 @@
     <!-- OGP / SNS Share Metadata -->
     <meta property="og:type" content="website">
     <meta property="og:title" content="Season's Greetings 2027">
-    <meta property="og:description" content="Warmest Wishes for 2027 — Taro Ashihara / Yuki Ashihara">
+    <meta property="og:description" content="Joyeuses fêtes 2027 — Taro Ashihara / Yuki Ashihara">
     <meta property="og:url" content="https://taroashihara.github.io/warmest_wishes_2027/">
     <!-- TODO(2027): 2027年版画像確定後に og:image（推奨 1200x630）を設定 -->
     <meta name="twitter:card" content="summary_large_image">
     <!-- Inline SVG Favicon -->
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23882426'/%3E%3Cpath d='M12 20h40v24H12z' fill='%23FDFBF7' stroke='%23C5A059' stroke-width='2'/%3E%3Cpath d='M12 20l20 15 20-15' fill='none' stroke='%23C5A059' stroke-width='2'/%3E%3Ccircle cx='32' cy='34' r='4' fill='%23C5A059'/%3E%3C/svg%3E">
+    <link rel="icon" type="image/svg+xml"
+        href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23882426'/%3E%3Cpath d='M12 20h40v24H12z' fill='%23FDFBF7' stroke='%23C5A059' stroke-width='2'/%3E%3Cpath d='M12 20l20 15 20-15' fill='none' stroke='%23C5A059' stroke-width='2'/%3E%3Ccircle cx='32' cy='34' r='4' fill='%23C5A059'/%3E%3C/svg%3E">
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Google Fonts (unused Italianno removed) -->
+    <!-- Google Fonts: Intro screen fonts first for fast first paint -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda+SC:opsz,wght@6..96,400..900&family=Cormorant+Garamond&family=Cinzel:wght@400;600&family=Great+Vibes&family=Noto+Serif+JP:wght@300;500&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
-    
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400&family=Playfair+Display:wght@400&display=swap"
+        rel="stylesheet">
+    <!-- Card & Envelope fonts (only exact weights/styles used) -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Bodoni+Moda+SC:wght@400&family=Cormorant+Garamond:ital,wght@0,400;1,500&family=EB+Garamond:wght@400;500&family=Great+Vibes&family=Noto+Serif+JP:wght@400&display=swap"
+        rel="stylesheet">
+
     <style>
         /* Base Settings */
         :root {
-            /* --- 全体背景・イントロ画面 (Background & Intro Overlay) --- */
-            --bg-color: #ACD7E7;
-            --intro-bg-color: #882426;
+            /* =========================================================
+               フレンチシック基本カラーパレット (French Chic Base Palette)
+               ========================================================= */
+            --color-baby-pink-light: #F7D6D6;
+            /* ベビーピンク（明） */
+            --color-baby-pink: #F4C2C2;
+            /* ベビーピンク（基調） */
+            --color-baby-pink-soft: #EBBAC0;
+            /* ベビーピンク（白粉雪を引き立てる微濃トーン） */
+            --color-rouge-dior: #9E1B32;
+            /* ルージュディオール（クラシックレッド） */
+            --color-rouge-dior-bright: #B01E38;
+            /* ルージュディオール（明） */
+            --color-gris-dargent: #C0C5C9;
+            /* グリダルジャン（シルバーグレー） */
+            --color-gris-dargent-light: #D3D7DA;
+            /* グリダルジャン（明） */
+            --color-gris-perle-light: #EFEFEF;
+            /* グリペルル（パールグレー明） */
+            --color-gris-perle: #E5E7E9;
+            /* グリペルル（パールグレー基調） */
+            --color-gris-perle-soft: #D9DDE0;
+            /* グリペルル（白粉雪を引き立てる微濃トーン） */
+            --color-faux-blanc: #F8F7F4;
+            /* フォーブラン（オフホワイト） */
+            --color-faux-blanc-light: #FAF9F6;
+            /* フォーブラン（明） */
+            --color-warm-charcoal: #4A4545;
+            /* 上品なチャコールグレー（日本語本文） */
+            --color-warm-gray: #555050;
+            /* 柔らかなウォームグレー（仏語キャプション） */
 
-            /* --- 手紙領域配色 (Letter Area Theme - 2027年配色変更対象) --- */
-            --letter-frame-color: #b2ab90; /* カード表紙枠・見開き背景・封筒フラップ枠線 */
-            --border-blue-gray: var(--letter-frame-color); /* 後方互換エイリアス */
-            --card-white: #FDFBF7;         /* 手紙の紙面色・額縁マット色 */
-            --message-text-color: #555555; /* 見開きメッセージ本文色 */
+            /* =========================================================
+               第1希望テーマ：ベビーピンク基調（デフォルト）
+               ※ 代替案（グリペルル × フォーブラン）へ切り替えるには、
+                  <html> に data-theme="gris-perle" を付与するか、
+                  下の代替案コメントブロックを有効化してください。
+               ========================================================= */
+            /* --- 全体背景・イントロ画面 (Background & Intro Overlay) --- */
+            --bg-color: var(--color-baby-pink);
+            --bg-gradient: linear-gradient(160deg,
+                    var(--color-baby-pink-light) 0%,
+                    var(--color-baby-pink) 52%,
+                    var(--color-baby-pink-soft) 100%);
+            --intro-bg-color: #882426;
+            /* ルージュディオール系の気品ある深い赤 */
+            --sound-control-color: rgba(255, 255, 255, 0.88);
+            --sound-control-hover: #FFFFFF;
+
+            /* --- 手紙領域配色 (Letter Area Theme) --- */
+            --letter-frame-color: var(--color-gris-dargent);
+            /* カード表紙枠・見開き背景（旧カーキ→グリダルジャン） */
+            --envelope-edge-color: var(--color-gris-dargent);
+            /* 封筒フラップのエッジ（グリダルジャン） */
+            --border-blue-gray: var(--letter-frame-color);
+            /* 後方互換エイリアス */
+            --card-white: var(--color-faux-blanc-light);
+            /* 手紙の紙面色・額縁マット色（フォーブラン） */
+            --heading-color: var(--color-rouge-dior);
+            /* 見出し「Joyeuses fêtes」（ルージュディオール） */
+            --caption-text-color: var(--color-warm-gray);
+            /* 仏語キャプション色 */
+            --message-text-color: var(--color-warm-charcoal);
+            /* 日本語メッセージ本文色 */
 
             /* --- ゴールド装飾 (Gold Accents) --- */
             --gold: #C5A059;
             --gold-light: #E6C888;
-            --gold-pale: #DBC4A0;          /* Less saturated, softer gold for frames */
+            --gold-pale: #DBC4A0;
+            /* Less saturated, softer gold for frames */
             --gold-dark: #8A6E30;
             --gold-shimmer-highlight: #FFF5D6;
 
             /* --- 封筒配色 (Envelope Theme) --- */
-            --envelope-cream: #E8E2D2;     /* Smooth Beige for envelope */
+            --envelope-cream: #F3F1ED;
+            /* グリダルジャンと調和する上品なオフホワイト */
             --envelope-color: var(--envelope-cream);
-            --envelope-inner: #D8D2C2;     /* Slightly darker inside */
-            --flap-inner-color: var(--envelope-cream);
+            --envelope-inner: #E4E2DE;
+            /* Slightly darker inside */
+            --flap-inner-color: var(--envelope-inner);
             --envelope-signature-color: var(--gold-dark);
 
-            /* --- レイアウト・枠サイズ (Layout & Borders) --- */
-            --border-width: 6px;
-            --border-inset: 12px;
-            --inner-margin: 15px;
-            --gold-paper-gap: 5px; /* Gap between white paper and gold border */
-            
+            /* --- レスポンシブ基準サイズ (B案: 縦長絵画向け・幅と高さの両制約で自動調整) --- */
+            --card-aspect: 1.30;
+            /* 片面の 幅 / 高さ（見開き全体で約 0.65、絵画比率 0.69 に調和） */
+            --card-h: min(45vh, calc(86vw / var(--card-aspect)), 650px);
+            --card-h: min(45dvh, calc(86dvw / var(--card-aspect)), 650px);
+            --card-w: calc(var(--card-h) * var(--card-aspect));
+            --envelope-scale: 1.064;
+            --envelope-w: calc(var(--card-w) * var(--envelope-scale));
+            --envelope-h: calc(var(--card-h) * var(--envelope-scale));
+
+            /* --- レイアウト・枠サイズ (すべて --card-h に連動し全環境で相似スケーリング) --- */
+            --border-width: max(3px, calc(var(--card-h) * 0.018));
+            --border-inset: calc(var(--card-h) * 0.035);
+            --inner-margin: calc(var(--card-h) * 0.044);
+            --gold-paper-gap: calc(var(--card-h) * 0.015);
+            /* Gap between white paper and gold border */
+
             /* Radius Logic */
-            --gold-radius: 25px; /* The radius of the gold border cut */
+            --gold-radius: calc(var(--card-h) * 0.072);
+            /* The radius of the gold border cut */
             --white-cut-radius: calc(var(--gold-radius) - var(--gold-paper-gap));
 
-            /* --- 画像設定 (Image Aspect Ratio - 差し替え画像に合わせて調整) --- */
-            --image-half-aspect-ratio: 989 / 512;
-            
+            /* --- 画像設定 (2027年版: 1000x1442 を中央分割 -> 各 1000x721) --- */
+            --image-half-aspect-ratio: 1000 / 721;
+            --img-half-h: calc(var(--card-h) * 0.48);
+            --frame-pad: calc(var(--card-h) * 0.026);
+            --frame-border: max(1px, calc(var(--card-h) * 0.0055));
+            /* 額縁を含む画像外枠の幅（仏語キャプションを絵の右端に揃える基準） */
+            --frame-outer-w: calc(var(--img-half-h) * 1000 / 721 + var(--frame-pad) * 2 + var(--frame-border) * 2 + 2px);
+
             /* Paper Texture (SVG Noise) */
---paper-texture: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 700 700' width='700' height='700' opacity='0.3'%3E%3Cdefs%3E%3Cfilter id='nnnoise-filter' x='-20%25' y='-20%25' width='140%25' height='140%25' filterUnits='objectBoundingBox' primitiveUnits='userSpaceOnUse' color-interpolation-filters='linearRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.1' numOctaves='4' seed='15' stitchTiles='stitch' x='0%25' y='0%25' width='100%25' height='100%25' result='turbulence'/%3E%3CfeSpecularLighting surfaceScale='6' specularConstant='2.3' specularExponent='20' lighting-color='%238b572a' x='0%25' y='0%25' width='100%25' height='100%25' in='turbulence' result='specularLighting'%3E%3CfeDistantLight azimuth='3' elevation='181'/%3E%3C/feSpecularLighting%3E%3CfeColorMatrix type='saturate' values='0' x='0%25' y='0%25' width='100%25' height='100%25' in='specularLighting' result='colormatrix'/%3E%3C/filter%3E%3C/defs%3E%3Crect width='100%25' height='100%25' fill='%238b572a' filter='url(%23nnnoise-filter)'/%3E%3C/svg%3E");        
+            --paper-texture: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 700 700' width='700' height='700' opacity='0.3'%3E%3Cdefs%3E%3Cfilter id='nnnoise-filter' x='-20%25' y='-20%25' width='140%25' height='140%25' filterUnits='objectBoundingBox' primitiveUnits='userSpaceOnUse' color-interpolation-filters='linearRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.1' numOctaves='4' seed='15' stitchTiles='stitch' x='0%25' y='0%25' width='100%25' height='100%25' result='turbulence'/%3E%3CfeSpecularLighting surfaceScale='6' specularConstant='2.3' specularExponent='20' lighting-color='%238b572a' x='0%25' y='0%25' width='100%25' height='100%25' in='turbulence' result='specularLighting'%3E%3CfeDistantLight azimuth='3' elevation='181'/%3E%3C/feSpecularLighting%3E%3CfeColorMatrix type='saturate' values='0' x='0%25' y='0%25' width='100%25' height='100%25' in='specularLighting' result='colormatrix'/%3E%3C/filter%3E%3C/defs%3E%3Crect width='100%25' height='100%25' fill='%238b572a' filter='url(%23nnnoise-filter)'/%3E%3C/svg%3E");
         }
+
+        /* =========================================================
+           【代替案テーマ】グリペルル（Gris perle）× フォーブラン（Faux blanc）
+           使い方1：<html lang="ja" data-theme="gris-perle"> に変更するだけ
+           使い方2：下記のコメントアウト版 :root ブロックをアンコメントする
+           ========================================================= */
+        :root[data-theme="gris-perle"] {
+            --bg-color: var(--color-gris-perle);
+            --bg-gradient: linear-gradient(160deg,
+                    var(--color-gris-perle-light) 0%,
+                    var(--color-gris-perle) 55%,
+                    var(--color-gris-perle-soft) 100%);
+            --intro-bg-color: #6E7276;
+            /* 落ち着いたシルバーチャコール */
+            --letter-frame-color: var(--color-faux-blanc);
+            /* 旧カーキ部分 → フォーブラン */
+            --envelope-edge-color: var(--color-faux-blanc);
+            /* 封筒エッジ → フォーブラン */
+            --card-white: #F0F1F2;
+            /* フォーブラン枠・文字を引き立てる極淡パール紙面 */
+            --heading-color: #7D7A76;
+            /* フォーブラン基調に馴染みつつ視認性を保つ微調整色（純フォーブランは var(--color-faux-blanc)） */
+            --envelope-cream: #E2E5E8;
+            /* グリペルル系封筒面（フォーブランエッジを際立たせる） */
+            --envelope-inner: #D4D8DC;
+            --sound-control-color: rgba(90, 94, 98, 0.78);
+            --sound-control-hover: #4A4545;
+        }
+
+        /* --- 代替案をコメントアウト解除だけで直接適用したい場合の参考ブロック ---
+        :root {
+            --bg-color: var(--color-gris-perle);
+            --bg-gradient: linear-gradient(160deg, #EFEFEF 0%, #E5E7E9 55%, #D9DDE0 100%);
+            --letter-frame-color: var(--color-faux-blanc);
+            --envelope-edge-color: var(--color-faux-blanc);
+            --card-white: #F0F1F2;
+            --heading-color: #7D7A76;  // または var(--color-faux-blanc) / var(--color-rouge-dior)
+            --envelope-cream: #E2E5E8;
+            --envelope-inner: #D4D8DC;
+        }
+        */
 
         body {
             font-family: 'Playfair Display', serif;
             background-color: var(--bg-color);
+            background-image: var(--bg-gradient);
+            min-height: 100vh;
+            min-height: 100dvh;
             color: #333;
-            overflow: hidden; /* Prevent scroll */
+            overflow: hidden;
+            /* Prevent scroll */
             touch-action: manipulation;
         }
 
         /* Utility for 3D Context */
         .scene {
             width: 100vw;
-            height: 100vh; /* Fallback */
-            height: 100dvh; /* Fix mobile vertical center */
+            height: 100vh;
+            /* Fallback */
+            height: 100dvh;
+            /* Fix mobile vertical center */
             display: flex;
             justify-content: center;
             align-items: center;
@@ -93,7 +222,8 @@
             width: 100%;
             height: 100%;
             pointer-events: none;
-            z-index: 0; /* Behind snow, in front of body bg */
+            z-index: 0;
+            /* Behind snow, in front of body bg */
             overflow: hidden;
         }
 
@@ -107,32 +237,58 @@
         }
 
         @keyframes float-bokeh {
-            0% { transform: translateY(0) translateX(0); }
-            50% { transform: translateY(-20px) translateX(10px); }
-            100% { transform: translateY(0) translateX(0); }
+            0% {
+                transform: translateY(0) translateX(0);
+            }
+
+            50% {
+                transform: translateY(-20px) translateX(10px);
+            }
+
+            100% {
+                transform: translateY(0) translateX(0);
+            }
         }
 
         @keyframes twinkle-bokeh {
-            0%, 100% { opacity: 0.1; transform: scale(0.8); }
-            50% { opacity: 0.5; transform: scale(1.1); }
+
+            0%,
+            100% {
+                opacity: 0.1;
+                transform: scale(0.8);
+            }
+
+            50% {
+                opacity: 0.5;
+                transform: scale(1.1);
+            }
         }
-        
+
         /* --- Envelope Styles --- */
         .envelope-wrapper {
             position: absolute;
-            width: min(90vw, 500px);
-            height: min(60vw, 330px); /* 3:2 Aspect Ratio */
+            width: var(--envelope-w);
+            height: var(--envelope-h);
             transform-style: preserve-3d;
-            transition: transform 2.5s cubic-bezier(0.25, 0.8, 0.25, 1); /* Slower fly-in */
+            transition: transform 2.5s cubic-bezier(0.25, 0.8, 0.25, 1);
+            /* Slower fly-in */
             opacity: 0;
-            transform: translateY(-120vh) rotateX(20deg); /* Start from outside */
+            transform: translateY(-120vh) rotateX(20deg);
+            /* Start from outside */
             cursor: pointer;
-            will-change: transform, opacity; /* GPU Assist */
+            will-change: transform, opacity;
+            /* GPU Assist */
         }
-        
+
         .envelope-wrapper.animate-in {
             opacity: 1;
             transform: translateY(0) rotateX(0);
+        }
+
+        .envelope-wrapper.animate-out {
+            opacity: 1;
+            transform: translateY(-120vh) rotateX(20deg);
+            transition: transform 2.5s cubic-bezier(0.25, 0.8, 0.25, 1);
         }
 
         .envelope-body {
@@ -143,8 +299,9 @@
             /* background-color: var(--envelope-color); replaced by SVG */
             z-index: 10;
             /* clip-path removed */
-            pointer-events: none; /* Let clicks pass through transparent areas */
-            filter: drop-shadow(0 10px 20px rgba(0,0,0,0.4));
+            pointer-events: none;
+            /* Let clicks pass through transparent areas */
+            filter: drop-shadow(0 10px 20px rgba(0, 0, 0, 0.4));
             transform: translateZ(0);
         }
 
@@ -152,9 +309,10 @@
             width: 100%;
             height: 100%;
             display: block;
-            pointer-events: auto; /* Catch clicks on the paper itself */
+            pointer-events: auto;
+            /* Catch clicks on the paper itself */
         }
-        
+
         .envelope-shape {
             fill: var(--envelope-cream);
             stroke: none;
@@ -162,8 +320,9 @@
 
         .envelope-lines {
             fill: none;
-            stroke: var(--border-blue-gray);
-            stroke-width: 12; /* Thick border */
+            stroke: var(--envelope-edge-color);
+            stroke-width: 12;
+            /* Thick border */
             stroke-linejoin: round;
             stroke-linecap: round;
         }
@@ -183,18 +342,21 @@
             position: absolute;
             top: 0;
             width: 100%;
-            height: 55%; /* Flap height */
+            height: 55%;
+            /* Flap height */
             /* background color/clip-path removed */
             transform-origin: top;
             transition: transform 0.8s ease-in-out, z-index 0s linear 0.4s;
-            z-index: 20; /* Initially above card */
-            filter: drop-shadow(0 5px 10px rgba(0,0,0,0.1));
+            z-index: 20;
+            /* Initially above card */
             pointer-events: none;
-            transform: translateZ(1px); /* Ensure it sits in front of body */
-            transform-style: preserve-3d; /* Enable double-sided support */
+            transform: translateZ(1px);
+            /* Ensure it sits in front of body */
+            transform-style: preserve-3d;
+            /* Enable double-sided support */
             will-change: transform;
         }
-        
+
         /* Flap Faces Logic */
         .flap-content {
             position: absolute;
@@ -208,12 +370,25 @@
 
         .flap-outer {
             z-index: 2;
-            transform: rotateX(0deg);
+            transform: rotateX(0deg) translateZ(0.5px);
+        }
+
+        .flap-outer svg {
+            filter: drop-shadow(0 5px 10px rgba(0, 0, 0, 0.1));
         }
 
         .flap-inner {
             z-index: 1;
-            transform: rotateX(180deg);
+            transform: rotateY(180deg) translateZ(0.5px);
+        }
+
+        .flap-inner-paper {
+            width: 100%;
+            height: 100%;
+            background-color: var(--flap-inner-color);
+            background-image: var(--paper-texture);
+            clip-path: polygon(0 0, 50% 100%, 100% 0);
+            -webkit-clip-path: polygon(0 0, 50% 100%, 100% 0);
         }
 
         /* SVG styles for flap */
@@ -223,70 +398,75 @@
             display: block;
             pointer-events: auto;
         }
-        
+
         /* Special class for inner flap lines (no border) */
         .envelope-lines.inner-face {
-            stroke: none; /* No border for inside */
+            stroke: none;
+            /* No border for inside */
         }
 
         .envelope-flap.open {
             transform: translateZ(-10px) rotateX(180deg);
-            z-index: 0; /* Move behind after opening */
+            z-index: 0;
+            /* Move behind after opening */
             transition: transform 0.8s ease-in-out, z-index 0s linear 0.4s;
         }
-        
-            /* Container for Seal */
+
+        /* Container for Seal */
         .envelope-seal {
             position: absolute;
-            bottom: -25px; /* Hang off the bottom tip of the flap */
+            bottom: calc(var(--envelope-h) * -0.068);
+            /* Hang off the bottom tip of the flap */
             left: 50%;
             transform: translateX(-50%);
-            width: 80px; /* Slightly larger for organic feel */
-            height: 80px;
+            width: calc(var(--envelope-h) * 0.22);
+            /* Scales proportionally with envelope */
+            height: calc(var(--envelope-h) * 0.22);
             display: flex;
             justify-content: center;
             align-items: center;
             z-index: 25;
-            
+
             /* Hide when open (if backface-visibility fails or for explicit control) */
-            transition: opacity 1s ease-in-out; 
+            transition: opacity 1s ease-in-out;
             opacity: 1;
-            
+
             /* Apply drop shadow to whatever content is inside (CSS shape or PNG) */
-            filter: drop-shadow(0 4px 8px rgba(0,0,0,0.3));
+            filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.3));
         }
-        
+
         .envelope-seal.fade-out {
-             opacity: 0;
+            opacity: 0;
         }
-        
+
         /* CSS Fallback Seal */
         .seal-css {
             width: 100%;
             height: 100%;
-            background: linear-gradient(135deg, #CFB53B, #8A6E30); /* Gold gradient */
+            background: linear-gradient(135deg, #CFB53B, #8A6E30);
+            /* Gold gradient */
             /* Organic Shape */
             border-radius: 50% 55% 52% 48% / 50% 50% 55% 45%;
             /* Removed outer shadow, kept inset */
-            box-shadow: inset 0 2px 4px rgba(255,255,255,0.4);
+            box-shadow: inset 0 2px 4px rgba(255, 255, 255, 0.4);
             border: 2px solid #E6C888;
             display: flex;
             justify-content: center;
             align-items: center;
         }
-        
+
         /* If image is present (uncommented), hide the CSS fallback */
-        .seal-image + .seal-css {
+        .seal-image+.seal-css {
             display: none;
         }
-        
+
         .seal-css::after {
             content: "";
             width: 70%;
             height: 70%;
             border-radius: 50%;
-            border: 1px dashed rgba(255,255,255,0.3);
-            box-shadow: inset 0 2px 4px rgba(0,0,0,0.2);
+            border: 1px dashed rgba(255, 255, 255, 0.3);
+            box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.2);
         }
 
         /* Image Placeholder */
@@ -302,11 +482,11 @@
         /* Back Signatures */
         .envelope-signatures {
             position: absolute;
-            bottom: 20px;
+            bottom: calc(var(--envelope-h) * 0.055);
             width: 100%;
             text-align: center;
             font-family: 'Great Vibes', cursive;
-            font-size: 1.2rem;
+            font-size: calc(var(--envelope-w) * 0.038);
             color: var(--envelope-signature-color);
             z-index: 15;
             pointer-events: none;
@@ -316,16 +496,18 @@
         /* --- Card Styles --- */
         .card-container {
             position: absolute;
-            width: min(85vw, 470px);
-            height: min(56vw, 310px); /* Slightly smaller than envelope */
+            width: var(--card-w);
+            height: var(--card-h);
+            /* Slightly smaller than envelope */
             left: 50%;
-            bottom: 5px;
+            bottom: calc(var(--envelope-h) * 0.015);
             transform: translateX(-50%) translateZ(-5px);
             transform-style: preserve-3d;
             will-change: transform;
             /* Update: Slower transition for elegant movement (2.5s) */
             transition: transform 2.5s ease-in-out, bottom 1s ease-in-out;
-            z-index: 5; /* Inside envelope initially */
+            z-index: 5;
+            /* Inside envelope initially */
         }
 
         /* Card Animation States */
@@ -333,12 +515,21 @@
             /* Pull up, then move forward (Z), then center */
             animation: pullOutCard 2.5s forwards;
             /* z-index is controlled within keyframes now */
-            will-change: transform; /* GPU Assist */
+            will-change: transform;
+            /* GPU Assist */
+        }
+
+        .card-container.putting-back {
+            /* Reverse of pullOutCard: lift above envelope, move behind pocket, slide back inside */
+            transition: none;
+            animation: putBackCard 2.5s forwards;
+            will-change: transform;
         }
 
         /* State after animation finishes: Ready for interaction */
         .card-container.interactive {
-            animation: none; /* Stop animation to allow transition */
+            animation: none;
+            /* Stop animation to allow transition */
             /* Match the 100% state of pullOutCard */
             transform: translateX(-50%) translateY(50%) translateZ(50px);
             bottom: 50%;
@@ -346,25 +537,61 @@
         }
 
         @keyframes pullOutCard {
-            0% { 
+            0% {
                 transform: translateX(-50%) translateY(0) translateZ(-5px);
                 z-index: 5;
             }
-            40% { 
-                transform: translateX(-50%) translateY(-120%) translateZ(-5px); 
-                z-index: 5; /* Keep behind envelope body while rising */
+
+            40% {
+                transform: translateX(-50%) translateY(-120%) translateZ(-5px);
+                z-index: 5;
+                /* Keep behind envelope body while rising */
             }
+
             41% {
-                z-index: 50; /* Switch to front after clearing the pocket */
+                z-index: 50;
+                /* Switch to front after clearing the pocket */
             }
-            60% { 
-                transform: translateX(-50%) translateY(-120%) translateZ(25px); 
+
+            60% {
+                transform: translateX(-50%) translateY(-120%) translateZ(25px);
                 z-index: 50;
             }
-            100% { 
-                transform: translateX(-50%) translateY(50%) translateZ(50px); 
-                bottom: 50%; 
-                z-index: 50; /* Keep in front */
+
+            100% {
+                transform: translateX(-50%) translateY(50%) translateZ(50px);
+                bottom: 50%;
+                z-index: 50;
+                /* Keep in front */
+            }
+        }
+
+        @keyframes putBackCard {
+            0% {
+                transform: translateX(-50%) translateY(50%) translateZ(50px);
+                bottom: 50%;
+                z-index: 50;
+            }
+
+            40% {
+                transform: translateX(-50%) translateY(-120%) translateZ(25px);
+                z-index: 50;
+            }
+
+            59% {
+                z-index: 50;
+            }
+
+            60% {
+                transform: translateX(-50%) translateY(-120%) translateZ(-5px);
+                z-index: 5;
+                /* Switch behind envelope body before sliding into pocket */
+            }
+
+            100% {
+                transform: translateX(-50%) translateY(0) translateZ(-5px);
+                bottom: calc(var(--envelope-h) * 0.015);
+                z-index: 5;
             }
         }
 
@@ -387,12 +614,15 @@
             transform-style: preserve-3d;
             /* Update: Slower open speed to match movement */
             transition: transform 2.5s ease-in-out;
-            z-index: 2; /* Ensure it covers the lower part */
-            will-change: transform; /* GPU Assist */
+            z-index: 2;
+            /* Ensure it covers the lower part */
+            will-change: transform;
+            /* GPU Assist */
         }
-        
+
         .card-container.card-open .card-upper {
-            transform: rotateX(180deg); /* Fully open to 180 degrees */
+            /* Shift 1px down onto lower card when fully open to seal subpixel hinge seams */
+            transform: translateY(1px) rotateX(180deg);
         }
 
         /* When card opens, shift the whole container down smoothly */
@@ -400,11 +630,12 @@
             /* Move down further to center the opened card */
             transform: translateX(-50%) translateY(100%) translateZ(50px) !important;
         }
-        
+
         /* Force remove shadow when open to flatten the look */
         .card-container.card-open .face {
             box-shadow: none !important;
         }
+
         /* Also remove inset shadows from image frames when open to ensure seamless look */
         .card-container.card-open .framed-image-half {
             box-shadow: none !important;
@@ -417,14 +648,14 @@
             height: 100%;
             backface-visibility: hidden;
             -webkit-backface-visibility: hidden;
-            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
         }
 
         /* Front Cover Design */
         .face-front {
             background: var(--card-white);
             /* border moved to inner element */
-            /* border: 12px solid var(--border-blue-gray); */ 
+            /* border: 12px solid var(--border-blue-gray); */
             box-sizing: border-box;
             display: flex;
             flex-direction: column;
@@ -436,27 +667,32 @@
 
         /* Inside Top Design (Back of the front cover) */
         .face-back {
-            background: var(--border-blue-gray); /* Layout background */
+            background: var(--border-blue-gray);
+            /* Layout background */
             transform: rotateX(180deg) translateZ(1px);
             display: flex;
             flex-direction: column;
-            position: relative; /* Ensure it is a positioning context */
-            
+            position: relative;
+            /* Ensure it is a positioning context */
+
             /* Align content to start (top) */
             justify-content: flex-start;
-            
-            /* Fixed padding from top to position Happy Holidays closer to edge */
-            padding-top: 25px; 
-            
+
+            /* Proportional padding from top to keep header balanced */
+            padding-top: calc(var(--card-h) * 0.072);
+
             align-items: center;
-            box-shadow: none; /* Remove shadow to blend with lower part at hinge */
-            
-            /* Hinge Fix: Extend slightly to overlap lower card and hide gap */
-            height: 100.5%; 
-            
+            box-shadow: none;
+            /* Remove shadow to blend with lower part at hinge */
+
+            /* Match lower card height cleanly; hinge overlap handled by .card-upper when open */
+            top: 0;
+            height: 100%;
+
             /* Reset padding to allow margin auto to work for centering */
             padding-bottom: 0;
-            overflow: hidden; /* Clip shadow at the fold/hinge */
+            overflow: hidden;
+            /* Clip shadow at the fold/hinge */
         }
 
         /* White Paper Insert (Upper) */
@@ -467,20 +703,23 @@
             left: var(--inner-margin);
             right: var(--inner-margin);
             bottom: 0;
-            
+
             /* Inverted Corners Logic for White Paper */
             /* Offset center by gap to match gold border center physically */
-            background: 
+            background:
                 radial-gradient(circle var(--white-cut-radius) at var(--gold-paper-gap) var(--gold-paper-gap), transparent var(--white-cut-radius), var(--card-white) calc(var(--white-cut-radius) + 0.5px)) top left,
                 radial-gradient(circle var(--white-cut-radius) at calc(100% - var(--gold-paper-gap)) var(--gold-paper-gap), transparent var(--white-cut-radius), var(--card-white) calc(var(--white-cut-radius) + 0.5px)) top right;
-            background-size: 51% 100%; /* Split vertically */
+            background-size: 51% 100%;
+            /* Split vertically */
             background-repeat: no-repeat;
-            background-color: transparent; /* Ensure no underlying fill interferes */
-            
+            background-color: transparent;
+            /* Ensure no underlying fill interferes */
+
             /* Old border-radius removed */
             /* border-radius: var(--inner-radius) var(--inner-radius) 0 0; */
             z-index: 0;
-            filter: drop-shadow(0 2px 6px rgba(0,0,0,0.25)); /* Shadow for layered paper effect */
+            filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.25));
+            /* Shadow for layered paper effect */
         }
 
         /* Lower Half (Inside Bottom) - Actually the static base */
@@ -490,25 +729,29 @@
             left: 0;
             width: 100%;
             height: 100%;
-            background: var(--border-blue-gray); /* Layout background */
-            z-index: 1; /* Behind upper initially */
-            display: flex; /* Initially hidden by upper */
+            background: var(--border-blue-gray);
+            /* Layout background */
+            z-index: 1;
+            /* Behind upper initially */
+            display: flex;
+            /* Initially hidden by upper */
             flex-direction: column;
-            
+
             /* Align content to end (bottom) */
             justify-content: flex-end;
-            
-            /* Fixed padding from bottom to position message closer to edge */
-            padding-bottom: 30px;
-            
+
+            /* Proportional padding from bottom to keep message balanced */
+            padding-bottom: calc(var(--card-h) * 0.082);
+
             align-items: center;
             /* border: 1px solid #ddd; <- Removed border to prevent seam line */
-            border-top: none; 
+            border-top: none;
             backface-visibility: hidden;
-            
+
             /* Reset padding to allow margin auto to work for centering */
             padding-top: 0;
-            overflow: hidden; /* Clip shadow at the fold/hinge */
+            overflow: hidden;
+            /* Clip shadow at the fold/hinge */
         }
 
         /* White Paper Insert (Lower) */
@@ -519,19 +762,20 @@
             left: var(--inner-margin);
             right: var(--inner-margin);
             bottom: var(--inner-margin);
-            
-             /* Inverted Corners Logic for White Paper */
-            background: 
+
+            /* Inverted Corners Logic for White Paper */
+            background:
                 radial-gradient(circle var(--white-cut-radius) at var(--gold-paper-gap) calc(100% - var(--gold-paper-gap)), transparent var(--white-cut-radius), var(--card-white) calc(var(--white-cut-radius) + 0.5px)) bottom left,
                 radial-gradient(circle var(--white-cut-radius) at calc(100% - var(--gold-paper-gap)) calc(100% - var(--gold-paper-gap)), transparent var(--white-cut-radius), var(--card-white) calc(var(--white-cut-radius) + 0.5px)) bottom right;
             background-size: 51% 100%;
             background-repeat: no-repeat;
             background-color: transparent;
-            
+
             /* Old border-radius removed */
             /* border-radius: 0 0 var(--inner-radius) var(--inner-radius); */
             z-index: 0;
-            filter: drop-shadow(0 2px 6px rgba(0,0,0,0.25)); /* Shadow for layered paper effect */
+            filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.25));
+            /* Shadow for layered paper effect */
         }
 
 
@@ -542,20 +786,23 @@
             align-items: center;
             justify-content: center;
             width: 100%;
-            padding-bottom: 5px;
+            padding-bottom: calc(var(--card-h) * 0.010);
             position: relative;
-            z-index: 1; /* Ensure above white paper */
+            z-index: 1;
+            /* Ensure above white paper */
         }
 
         .text-area-bottom {
             flex-grow: 1;
             display: flex;
+            flex-direction: column;
             align-items: center;
-            justify-content: center;
+            justify-content: flex-start;
             width: 100%;
-            padding-top: 5px;
+            padding-top: calc(var(--card-h) * 0.012);
             position: relative;
-            z-index: 1; /* Ensure above white paper */
+            z-index: 1;
+            /* Ensure above white paper */
         }
 
         /* --- Blue Gray Inner Border --- */
@@ -567,7 +814,8 @@
             bottom: var(--border-inset);
             border: var(--border-width) solid var(--border-blue-gray);
             pointer-events: none;
-            z-index: 5; /* Below text but above background */
+            z-index: 5;
+            /* Below text but above background */
         }
 
 
@@ -577,21 +825,23 @@
             position: absolute;
             pointer-events: none;
             z-index: 10;
-            
+
             /* Settings */
-            --b: 1px; /* Thinner for double line */
-            --gap: 3px; /* Gap between lines */
-            --r: var(--gold-radius); 
+            --b: 1px;
+            /* Thinner for double line */
+            --gap: max(2px, calc(var(--card-h) * 0.009));
+            /* Gap between lines */
+            --r: var(--gold-radius);
             --color: var(--gold);
-            
+
             /* Positioning Logic */
             --gold-inset: calc(var(--inner-margin) + var(--gold-paper-gap));
-            
-            top: var(--gold-inset); 
-            left: var(--gold-inset); 
-            right: var(--gold-inset); 
+
+            top: var(--gold-inset);
+            left: var(--gold-inset);
+            right: var(--gold-inset);
             bottom: var(--gold-inset);
-            
+
             border: none;
             box-shadow: none;
         }
@@ -604,7 +854,7 @@
             border: none;
             z-index: 10;
             pointer-events: none;
-            
+
             /* Inner Radius Math: r + gap ensures concentric inverted corners */
             --r-inner: calc(var(--r) + var(--gap));
         }
@@ -612,10 +862,10 @@
         /* ------------------------------------------- */
         /* Lower Half Borders (U-Shape)                */
         /* ------------------------------------------- */
-        
+
         /* Outer Line */
         .card-lower .gold-border-double {
-            top: 0; 
+            top: 0;
             background:
                 linear-gradient(to right, var(--color), var(--color)) bottom center / calc(100% - 2*var(--r)) var(--b) no-repeat,
                 linear-gradient(to bottom, var(--color), var(--color)) left top / var(--b) calc(100% - var(--r)) no-repeat,
@@ -626,7 +876,8 @@
 
         /* Inner Line */
         .card-lower .gold-border-double::after {
-            top: 0; /* Override inset to close gap at hinge */
+            top: 0;
+            /* Override inset to close gap at hinge */
             background:
                 linear-gradient(to right, var(--color), var(--color)) bottom center / calc(100% - 2*var(--r)) var(--b) no-repeat,
                 linear-gradient(to bottom, var(--color), var(--color)) left top / var(--b) calc(100% - var(--r)) no-repeat,
@@ -642,7 +893,7 @@
 
         /* Outer Line */
         .face-back .gold-border-double {
-            bottom: 0; 
+            bottom: 0;
             background:
                 linear-gradient(to right, var(--color), var(--color)) top center / calc(100% - 2*var(--r)) var(--b) no-repeat,
                 linear-gradient(to bottom, var(--color), var(--color)) left bottom / var(--b) calc(100% - var(--r)) no-repeat,
@@ -653,7 +904,8 @@
 
         /* Inner Line */
         .face-back .gold-border-double::after {
-            bottom: 0; /* Override inset to close gap at hinge */
+            bottom: 0;
+            /* Override inset to close gap at hinge */
             background:
                 linear-gradient(to right, var(--color), var(--color)) top center / calc(100% - 2*var(--r)) var(--b) no-repeat,
                 linear-gradient(to bottom, var(--color), var(--color)) left bottom / var(--b) calc(100% - var(--r)) no-repeat,
@@ -665,18 +917,20 @@
 
         .stamp-placeholder {
             position: absolute;
-            top: 25px;
-            right: 25px;
-            width: min(18vw, 80px);
-            height: min(22vw, 95px);
+            top: calc(var(--card-h) * 0.075);
+            right: calc(var(--card-w) * 0.055);
+            width: calc(var(--card-w) * 0.165);
+            height: calc(var(--card-h) * 0.27);
             display: flex;
             justify-content: center;
             align-items: center;
             overflow: hidden;
         }
-        
+
         .stamp-placeholder img {
-            width: 100%; height: 100%; object-fit: contain;
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
         }
 
         .front-content-wrapper {
@@ -684,17 +938,18 @@
             flex-direction: column;
             align-items: center;
             justify-content: center;
-            gap: 2px; /* Close gap completely to control with margins/line-height */
+            gap: calc(var(--card-h) * 0.006);
             z-index: 10;
         }
 
         .front-signatures {
             font-family: 'Cormorant Garamond', serif;
-            font-size: clamp(0.3rem, 1.3vw, 0.8rem); /* Slightly smaller for balance */
+            font-size: calc(var(--card-w) * 0.027);
             color: var(--gold-dark);
             letter-spacing: 0.1em;
             text-transform: none;
-            line-height: 1.1; /* Tighter line height */
+            line-height: 1.1;
+            /* Tighter line height */
         }
 
         /* --- Shimmer Animation --- */
@@ -702,6 +957,7 @@
             0% {
                 background-position: -200% center;
             }
+
             100% {
                 background-position: 200% center;
             }
@@ -709,26 +965,26 @@
 
         .card-text-main {
             font-family: 'Bodoni Moda SC', serif;
-            font-size: clamp(1.2rem, 3.5vw, 2.2rem);
+            font-size: calc(var(--card-w) * 0.072);
             white-space: nowrap;
             text-align: center;
             font-weight: 400;
             letter-spacing: 0.05em;
             line-height: 1.15;
-            padding-bottom: 5px; /* Add breathing room for descenders */
-            margin-bottom: -5px; /* Pull content back up to maintain compact look */
+            padding-bottom: calc(var(--card-h) * 0.014);
+            /* Add breathing room for descenders */
+            margin-bottom: calc(var(--card-h) * -0.014);
+            /* Pull content back up to maintain compact look */
             margin-top: 0;
             display: block;
 
             /* Text Shimmer Effect */
-            background: linear-gradient(
-                120deg, 
-                var(--gold-dark) 0%, 
-                var(--gold) 35%, 
-                var(--gold-shimmer-highlight) 50%, 
-                var(--gold) 65%, 
-                var(--gold-dark) 100%
-            );
+            background: linear-gradient(120deg,
+                    var(--gold-dark) 0%,
+                    var(--gold) 35%,
+                    var(--gold-shimmer-highlight) 50%,
+                    var(--gold) 65%,
+                    var(--gold-dark) 100%);
             background-size: 200% auto;
             color: transparent;
             -webkit-background-clip: text;
@@ -736,93 +992,105 @@
             animation: shimmer 12s linear infinite;
         }
 
+        /* Inside Main Heading: Joyeuses fêtes (EB Garamond / Rouge Dior) */
+        .card-heading-inside {
+            font-family: 'EB Garamond', 'Cormorant Garamond', 'Garamond', serif;
+            font-size: calc(var(--card-w) * 0.088);
+            font-weight: 500;
+            letter-spacing: 0.04em;
+            line-height: 1.15;
+            white-space: nowrap;
+            text-align: center;
+            color: var(--heading-color);
+            margin: 0;
+            display: block;
+        }
+
         .separator-line {
             height: 1px;
             width: 90%;
-            max-width: 360px;
-            margin: 2px 0;
+            max-width: calc(var(--card-w) * 0.78);
+            margin: calc(var(--card-h) * 0.006) 0;
             opacity: 1;
 
             /* Line Shimmer Effect */
-            background: linear-gradient(
-                120deg, 
-                var(--gold-dark) 0%, 
-                var(--gold) 35%, 
-                var(--gold-shimmer-highlight) 50%, 
-                var(--gold) 65%, 
-                var(--gold-dark) 100%
-            );
+            background: linear-gradient(120deg,
+                    var(--gold-dark) 0%,
+                    var(--gold) 35%,
+                    var(--gold-shimmer-highlight) 50%,
+                    var(--gold) 65%,
+                    var(--gold-dark) 100%);
             background-size: 200% auto;
             animation: shimmer 12s linear infinite;
         }
 
-        /* --- Split Image Logic (Relative Layout) --- */
+        /* --- Split Image Logic (No-Crop, Exact Aspect Ratio) --- */
         .framed-image-half {
-            position: relative; /* Changed from absolute to relative */
-            flex-shrink: 0; /* Prevent shrinking */
-            
-            /* Reverted to WIDTH based sizing to ensure exact match between top and bottom halves */
-            /* Using width ensures both halves calculate identical dimensions regardless of container height variations */
-            width: min(48vw, 250px);
-            aspect-ratio: var(--image-half-aspect-ratio);
+            position: relative;
+            flex-shrink: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: fit-content;
+            max-width: calc(100% - (var(--inner-margin) + var(--gold-paper-gap)) * 2 - 12px);
             height: auto;
-            
-            /* Backup max-width */
-            max-width: 90%;
 
             background-color: var(--card-white);
             box-sizing: border-box;
-            overflow: hidden;
             z-index: 10;
         }
 
         .framed-image-half img {
             position: relative;
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
+            height: var(--img-half-h);
+            width: auto;
+            aspect-ratio: var(--image-half-aspect-ratio);
+            object-fit: fill;
+            /* Exact intrinsic ratio with zero subpixel letterbox gaps at the fold */
             display: block;
-            background-color: #fff;
-            box-sizing: border-box;
+            background-color: transparent;
+            box-sizing: content-box;
+            /* Preserve exact artwork aspect ratio inside inner border */
         }
 
         /* Top Half */
         .framed-image-half.top {
-            padding: 12px 12px 0 12px;
-            border-top: 2px solid rgba(0,0,0,0.15); 
-            border-left: 2px solid rgba(0,0,0,0.15); 
-            border-right: 2px solid #ffffff; 
+            padding: var(--frame-pad) var(--frame-pad) 0 var(--frame-pad);
+            border-top: var(--frame-border) solid rgba(0, 0, 0, 0.15);
+            border-left: var(--frame-border) solid rgba(0, 0, 0, 0.15);
+            border-right: var(--frame-border) solid #ffffff;
             border-bottom: none;
-            box-shadow: inset 1px 1px 3px rgba(0,0,0,0.1); 
-            
+            box-shadow: inset 1px 1px 3px rgba(0, 0, 0, 0.1);
+
             /* Ensure it sits at the bottom of the top flex container */
             margin-bottom: 0;
         }
-        
+
         .framed-image-half.top img {
-            border-top: 1px solid rgba(0,0,0,0.2); 
-            border-left: 1px solid rgba(0,0,0,0.2);
-            border-right: 1px solid #ffffff; 
+            border-top: 1px solid rgba(0, 0, 0, 0.2);
+            border-left: 1px solid rgba(0, 0, 0, 0.2);
+            border-right: 1px solid #ffffff;
             border-bottom: none;
         }
 
         /* Bottom Half */
         .framed-image-half.bottom {
-            padding: 0 12px 12px 12px;
-            border-bottom: 2px solid #ffffff; 
-            border-left: 2px solid rgba(0,0,0,0.15); 
-            border-right: 2px solid #ffffff; 
+            padding: 0 var(--frame-pad) var(--frame-pad) var(--frame-pad);
+            border-bottom: var(--frame-border) solid #ffffff;
+            border-left: var(--frame-border) solid rgba(0, 0, 0, 0.15);
+            border-right: var(--frame-border) solid #ffffff;
             border-top: none;
-            box-shadow: inset 1px 0px 3px rgba(0,0,0,0.1); 
-            
+            box-shadow: inset 1px 0px 3px rgba(0, 0, 0, 0.1);
+
             /* Ensure it sits at the top of the bottom flex container */
             margin-top: 0;
         }
-        
+
         .framed-image-half.bottom img {
-            border-bottom: 1px solid #ffffff; 
+            border-bottom: 1px solid #ffffff;
             border-right: 1px solid #ffffff;
-            border-left: 1px solid rgba(0,0,0,0.2); 
+            border-left: 1px solid rgba(0, 0, 0, 0.2);
+            border-top: none;
             background: var(--card-white);
         }
 
@@ -834,8 +1102,9 @@
         .framed-image-half img {
             opacity: 0;
             /* transform: translateY(15px); <--- Removed slide-up */
-            transition: opacity 1.5s ease-out; /* Removed transform transition */
-            transition-delay: 0s; 
+            transition: opacity 1.5s ease-out;
+            /* Removed transform transition */
+            transition-delay: 0s;
         }
 
         /* When card is open, trigger fade in with delay */
@@ -844,44 +1113,112 @@
         .card-container.card-open .framed-image-half img {
             opacity: 1;
             /* transform: translateY(0); <--- Removed slide-up */
-            transition-delay: 2.6s; 
+            transition-delay: 2.6s;
         }
 
-        /* Message Text Specific Styling */
+        /* French Artwork Caption (Right-aligned beneath the artwork frame) */
+        .artwork-caption {
+            font-family: 'Cormorant Garamond', 'Garamond', serif;
+            font-weight: 500;
+            font-style: italic;
+            font-size: calc(var(--card-w) * 0.0185);
+            color: var(--caption-text-color);
+            width: var(--frame-outer-w);
+            max-width: 82%;
+            text-align: right;
+            line-height: 1.22;
+            letter-spacing: 0.015em;
+            margin: 0;
+            flex-shrink: 0;
+        }
+
+        /* Message Text Specific Styling (Japanese message centered below caption, 5 lines) */
         .message-text {
-            font-family: 'Noto Serif JP', serif;
-            font-size: clamp(0.38rem, 1.2vw, 0.6rem);
+            font-family: 'Yu Mincho', '游明朝', 'YuMincho', 'Noto Serif JP', serif;
+            font-size: calc(var(--card-w) * 0.0205);
             color: var(--message-text-color);
             text-align: center;
-            width: 90%; 
-            line-height: 1.6;
+            width: 86%;
+            line-height: 1.56;
             font-feature-settings: "palt";
-            letter-spacing: -0.05em;
-            word-break: keep-all;
-            overflow-wrap: normal;
-            margin: 0; /* Handled by flex container */
+            letter-spacing: -0.02em;
+            margin: auto 0;
+            padding-top: calc(var(--card-h) * 0.012);
         }
 
-        /* Media query for smaller devices */
-        @media (max-width: 400px) {
-            /* Shrink image slightly on very small screens to ensure text doesn't overlap */
-            /* Using Width based sizing here as well */
-            .framed-image-half {
-                width: min(44vw, 220px);
-                /* Height auto calculated by aspect-ratio */
-            }
-            
-            .face-back {
-                padding-top: 30px; 
-            }
-            
-            .card-lower {
-                padding-bottom: 35px; 
-            }
-            
-            .message-text {
-                line-height: 1.4;
-            }
+        .message-text p {
+            margin: 0;
+        }
+
+        .message-line {
+            display: block;
+            white-space: nowrap;
+        }
+
+        .message-greeting {
+            display: block;
+            margin-top: calc(var(--card-h) * 0.018) !important;
+        }
+
+        /* English Message Typography */
+        .message-text[data-lang="en"] {
+            font-family: 'EB Garamond', 'Cormorant Garamond', 'Garamond', serif;
+            font-size: calc(var(--card-w) * 0.0235);
+            width: 80%;
+            line-height: 1.48;
+            letter-spacing: 0.01em;
+            font-feature-settings: normal;
+        }
+
+        .message-text[data-lang="en"] p {
+            text-wrap: balance;
+        }
+
+        .message-text[data-lang="en"] .message-greeting {
+            margin-top: calc(var(--card-h) * 0.020) !important;
+        }
+
+        /* Persistent Top-Right Controls visibility on light themes */
+        #toggle-sound-btn,
+        #toggle-lang-btn {
+            color: var(--sound-control-color);
+            filter: drop-shadow(0 1px 3px rgba(0, 0, 0, 0.14));
+        }
+
+        #toggle-sound-btn:hover,
+        #toggle-lang-btn:hover {
+            color: var(--sound-control-hover);
+        }
+
+        #toggle-sound-btn:focus-visible,
+        #toggle-lang-btn:focus-visible {
+            outline: 1.5px solid var(--sound-control-hover);
+            outline-offset: 2px;
+        }
+
+        #toggle-lang-btn {
+            font-family: 'EB Garamond', 'Cormorant Garamond', 'Garamond', serif;
+            font-size: 0.95rem;
+            font-weight: 500;
+            letter-spacing: 0.06em;
+            line-height: 1;
+            min-width: 52px;
+            min-height: 32px;
+            border: 1px solid currentColor;
+            border-color: color-mix(in srgb, currentColor 55%, transparent);
+            border-radius: 2px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0 0.65rem;
+            background: transparent;
+            cursor: pointer;
+            transition: color 0.25s ease, border-color 0.25s ease, background-color 0.25s ease;
+        }
+
+        #toggle-lang-btn:hover {
+            border-color: currentColor;
+            background-color: rgba(255, 255, 255, 0.14);
         }
 
         /* Snow Canvas */
@@ -892,7 +1229,8 @@
             width: 100%;
             height: 100%;
             pointer-events: none;
-            z-index: 1; /* Above bokeh */
+            z-index: 1;
+            /* Above bokeh */
         }
 
         /* UI Controls */
@@ -925,13 +1263,18 @@
             text-align: center;
         }
 
+        #login-overlay h1,
+        #login-btn {
+            font-family: 'Cinzel', serif;
+        }
+
         #login-btn:hover {
             background-color: #ffffff !important;
             color: var(--gold) !important;
         }
-
     </style>
 </head>
+
 <body>
 
     <!-- Snow Effect -->
@@ -940,7 +1283,8 @@
     <!-- Intro Overlay -->
     <div id="login-overlay" class="ui-layer">
         <div class="mb-8 text-center text-white">
-            <h1 class="text-2xl md:text-4xl font-light tracking-widest font-[Cinzel] flex flex-col md:block items-center gap-2 md:gap-0">
+            <h1
+                class="text-2xl md:text-4xl font-light tracking-widest font-[Cinzel] flex flex-col md:block items-center gap-2 md:gap-0">
                 <span class="whitespace-nowrap">Taro Ashihara</span>
                 <span class="hidden md:inline mx-2">/</span>
                 <span class="whitespace-nowrap">Yuki Ashihara</span>
@@ -949,7 +1293,8 @@
         </div>
 
         <div class="input-group">
-            <button id="login-btn" class="px-8 py-2 border border-white text-white font-light tracking-widest hover:bg-white hover:text-[var(--gold)] transition duration-300 font-[Cinzel]">
+            <button id="login-btn"
+                class="px-8 py-2 border border-white text-white font-light tracking-widest hover:bg-white hover:text-[var(--gold)] transition duration-300 font-[Cinzel]">
                 OPEN
             </button>
 
@@ -959,7 +1304,11 @@
                 <button id="landing-sound-toggle" class="flex items-center gap-2 hover:text-white transition-colors">
                     <div id="landing-sound-icon">
                         <!-- Sound On Icon -->
-                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"></path></svg>
+                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                            <path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+                        </svg>
                     </div>
                     <span id="landing-sound-text">Sound: ON</span>
                 </button>
@@ -967,19 +1316,40 @@
         </div>
     </div>
 
-    <!-- Persistent Sound Control (Hidden initially) -->
-    <div id="sound-control" class="fixed top-5 right-5 z-50 opacity-0 pointer-events-none transition-opacity duration-1000">
-        <button id="toggle-sound-btn" class="text-white/70 hover:text-white transition-colors p-2" aria-label="Toggle Sound">
-            <!-- Icon for Sound On (Speaker Wave) -->
-            <svg id="icon-sound-on" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="w-6 h-6"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"></path></svg>
-            <!-- Icon for Sound Off (Speaker X) -->
-            <svg id="icon-sound-off" class="hidden w-6 h-6" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><line x1="23" y1="9" x2="17" y2="15"></line><line x1="17" y1="9" x2="23" y2="15"></line></svg>
-        </button>
+    <!-- Persistent Top-Right Controls (Hidden initially) -->
+    <div id="top-controls" class="fixed top-5 right-5 z-50 flex items-center gap-2">
+        <!-- Language Switch Control (Shown when letter opens) -->
+        <div id="lang-control" class="opacity-0 pointer-events-none transition-opacity duration-1000">
+            <button id="toggle-lang-btn" type="button" aria-label="Switch to English" disabled>
+                English
+            </button>
+        </div>
+
+        <!-- Sound Control -->
+        <div id="sound-control" class="opacity-0 pointer-events-none transition-opacity duration-1000">
+            <button id="toggle-sound-btn" type="button" class="transition-colors p-2" aria-label="Toggle Sound">
+                <!-- Icon for Sound On (Speaker Wave) -->
+                <svg id="icon-sound-on" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                    fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"
+                    class="w-6 h-6">
+                    <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                    <path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+                </svg>
+                <!-- Icon for Sound Off (Speaker X) -->
+                <svg id="icon-sound-off" class="hidden w-6 h-6" xmlns="http://www.w3.org/2000/svg" width="24"
+                    height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                    <line x1="23" y1="9" x2="17" y2="15"></line>
+                    <line x1="17" y1="9" x2="23" y2="15"></line>
+                </svg>
+            </button>
+        </div>
     </div>
 
     <!-- Background Music -->
     <audio id="bgm" src="snowflakes-fall.mp3" loop></audio>
-    
+
     <!-- Bokeh Background Container -->
     <div id="bokeh-container"></div>
 
@@ -987,7 +1357,7 @@
     <div class="scene">
         <div class="envelope-wrapper" id="envelope">
             <div class="envelope-back"></div>
-            
+
             <!-- Card -->
             <div class="card-container" id="card-container">
                 <div class="card">
@@ -995,25 +1365,44 @@
                     <div class="card-lower">
                         <!-- Border for lower part (handled by CSS now) -->
                         <div class="gold-border-double"></div>
-                        
+
                         <!-- Image Bottom Half -->
                         <div class="framed-image-half bottom">
-                             <!-- TODO(2027): 下半分用画像に差し替え（現行: 989x512） -->
-                             <img src="img_02.png" alt="Architecture Sketch Bottom">
+                            <img src="img_2027_bottom.webp" width="1000" height="721"
+                                alt="Léonard Foujita Artwork Bottom">
                         </div>
 
-                        <!-- Text Wrapper for centering -->
+                        <!-- Text Wrapper: French Caption + Japanese Message -->
                         <div class="text-area-bottom">
-                            <!-- TODO(2027): メッセージ本文を2027年版に差し替え -->
-                            <p class="message-text">
-                               1961年、芦原義信と初子は叔父の藤田嗣治のパリのアトリエを訪れました。<br>
-    その際、太郎は叔父へ東京タワーの絵を描いて贈り、作品を交換するかたちで、<br>
-    本作をプレゼントされました。
-    <span style="display: block; margin-top: 15px;">
-        2027年が穏やかで輝きに満ちた1年になりますよう<br>
-        心よりお祈りいたします。
-    </span>
+                            <p class="artwork-caption">
+                                Hatsuko et Yoshinobu, en souvenir de Paris<br>
+                                Le 31 mars 1961<br>
+                                Léonard Foujita
                             </p>
+                            <div class="message-text" id="message-text" data-lang="ja">
+                                <div class="message-content" id="message-ja">
+                                    <p>
+                                        <span class="message-line">1961年春、父・義信と母・初子が叔父の藤田嗣治のアトリエ</span>
+                                        <span class="message-line">（パリ14区・ カンパーニュ プルミエール通り21番地）を訪ねた折に</span>
+                                        <span class="message-line">「パリの思い出に」と書き添えて贈ってくれた絵に季節のご挨拶を託しました。</span>
+                                    </p>
+                                    <p class="message-greeting">
+                                        <span class="message-line">本年もお世話になり、心より御礼申し上げます。</span>
+                                        <span class="message-line">どうぞ穏やかな年の瀬をお過ごしください。</span>
+                                    </p>
+                                </div>
+                                <div class="message-content" id="message-en" lang="en" hidden>
+                                    <p>
+                                        In the spring of 1961, my parents, Hatsuko and Yoshinobu, visited<br> my
+                                        great-uncle
+                                        Léonard Foujita at his studio in Paris. He gave them this drawing, inscribed "en
+                                        souvenir de Paris" ("in remembrance of Paris").
+                                    </p>
+                                    <p class="message-greeting">
+                                        We wish you a peaceful holiday season.
+                                    </p>
+                                </div>
+                            </div>
                         </div>
                     </div>
 
@@ -1022,10 +1411,10 @@
                         <!-- Front Face (Cover) -->
                         <div class="face face-front">
                             <div class="front-border-inner"></div>
-                            
+
                             <!-- Stamp (Keeping it as it doesn't conflict with center, but user might want it gone? I'll leave it for now but maybe later remove if requested) -->
                             <div class="stamp-placeholder">
-                                <img src="切手.png" alt="Stamp">
+                                <img src="kitte.webp" width="400" height="386" alt="Stamp">
                             </div>
 
                             <!-- Centered Text Group -->
@@ -1047,20 +1436,20 @@
 
                         <!-- Back Face (Inside Top) -->
                         <div class="face face-back">
-                             <!-- Border for upper part (handled by CSS now) -->
+                            <!-- Border for upper part (handled by CSS now) -->
                             <div class="gold-border-double"></div>
-                            
+
                             <!-- Text Wrapper for centering -->
                             <div class="text-area-top">
-                                <div class="card-text-main">
-                                <span style="letter-spacing: -0.1em;">W</span>armest Wishes
+                                <div class="card-heading-inside">
+                                    Joyeuses fêtes
                                 </div>
                             </div>
 
                             <!-- Image Top Half -->
                             <div class="framed-image-half top">
-                                <!-- TODO(2027): 上半分用画像に差し替え（現行: 989x512） -->
-                                <img src="img_01.png" alt="Architecture Sketch Top">
+                                <img src="img_2027_top.webp" width="1000" height="721"
+                                    alt="Léonard Foujita Artwork Top">
                             </div>
                         </div>
                     </div>
@@ -1071,27 +1460,28 @@
                 <svg viewBox="0 0 500 330" preserveAspectRatio="none">
                     <!-- Shape Fill (No Border) -->
                     <path class="envelope-shape" d="M 0 0 L 250 165 L 500 0 L 500 330 L 0 330 Z"></path>
-                    
+
                     <!-- Top V Border REMOVED as per user request (only flap has border) -->
                     <!-- <path class="envelope-lines" d="M 0 0 L 250 165 L 500 0" vector-effect="non-scaling-stroke"></path> -->
-                    
+
                     <!-- Diagonal Seam Lines REMOVED as per user request -->
                     <!-- <path class="envelope-lines" d="M 0 330 L 250 165 M 500 330 L 250 165" vector-effect="non-scaling-stroke"></path> -->
                 </svg>
-                
+
                 <div class="envelope-signatures">
                     Taro Ashihara &nbsp; Yuki Ashihara
                 </div>
             </div>
-            
+
             <div class="envelope-flap" id="flap">
                 <div class="flap-content flap-outer">
                     <svg viewBox="0 0 500 181" preserveAspectRatio="none">
                         <!-- Shape Fill -->
                         <path class="envelope-shape" d="M 0 0 L 250 181 L 500 0 Z"></path>
-                        
-                         <!-- Triangle V Border (No top border) -->
-                        <path class="envelope-lines" d="M 0 0 L 250 181 L 500 0" vector-effect="non-scaling-stroke"></path>
+
+                        <!-- Triangle V Border (No top border) -->
+                        <path class="envelope-lines" d="M 0 0 L 250 181 L 500 0" vector-effect="non-scaling-stroke">
+                        </path>
                     </svg>
                     <div class="envelope-seal">
                         <!-- 
@@ -1101,33 +1491,43 @@
                              3. Set the 'src' attribute to your image path.
                              4. The CSS seal will automatically be covered.
                         -->
-                        <img src="stamp.png" alt="Wax Seal" class="seal-image">
-                        
+                        <img src="stamp.webp" width="400" height="400" alt="Wax Seal" class="seal-image">
+
                         <div class="seal-css"></div>
                     </div>
                 </div>
                 <div class="flap-content flap-inner">
-                    <svg viewBox="0 0 500 181" preserveAspectRatio="none">
-                        <!-- Shape Fill Only -->
-                        <path class="envelope-shape" d="M 0 0 L 250 181 L 500 0 Z"></path>
-                    </svg>
+                    <div class="flap-inner-paper"></div>
                 </div>
             </div>
         </div>
     </div>
 
     <script>
-        // --- Configuration ---
-        // --- Configuration ---
+        // --- Configuration & State ---
         let isCardOpen = false;
+        let currentLang = 'ja';
+        let isAnimating = false;
+        let sequenceTimers = [];
+
+        function scheduleStep(fn, delay) {
+            const id = setTimeout(fn, delay);
+            sequenceTimers.push(id);
+            return id;
+        }
+
+        function clearScheduledSteps() {
+            sequenceTimers.forEach(id => clearTimeout(id));
+            sequenceTimers = [];
+        }
 
         // --- Preload Assets ---
         function preloadAssets() {
             const assets = [
-                'img_01.png', 
-                'img_02.png', 
-                '切手.png',
-                'stamp.png',
+                'img_2027_top.webp',
+                'img_2027_bottom.webp',
+                'kitte.webp',
+                'stamp.webp',
                 'snowflakes-fall.mp3' // Preload audio too
             ];
             assets.forEach(src => {
@@ -1143,7 +1543,7 @@
         }
         // Start preloading immediately
         preloadAssets();
- 
+
         // --- Elements ---
 
         const loginOverlay = document.getElementById('login-overlay');
@@ -1153,13 +1553,18 @@
         const cardUpper = document.getElementById('card-upper');
         const seal = document.querySelector('.envelope-seal');
 
-        const bgm = document.getElementById('bgm'); // Assuming an audio element with id="bgm" will be added
+        const bgm = document.getElementById('bgm');
         const loginBtn = document.getElementById('login-btn');
         const soundControl = document.getElementById('sound-control');
         const toggleSoundBtn = document.getElementById('toggle-sound-btn');
         const iconSoundOn = document.getElementById('icon-sound-on');
         const iconSoundOff = document.getElementById('icon-sound-off');
-        
+        const langControl = document.getElementById('lang-control');
+        const toggleLangBtn = document.getElementById('toggle-lang-btn');
+        const messageText = document.getElementById('message-text');
+        const messageJa = document.getElementById('message-ja');
+        const messageEn = document.getElementById('message-en');
+
         // Landing Page Elements
         const landingSoundToggle = document.getElementById('landing-sound-toggle');
         const landingSoundIcon = document.getElementById('landing-sound-icon');
@@ -1176,10 +1581,10 @@
             landingSoundToggle.addEventListener('click', () => {
                 isMuted = !isMuted;
                 updateLandingSoundUI();
-                
+
                 // Sync actual audio mute state if it exists (for pre-load interaction?)
                 // Usually audio won't play until gesture anyway, but we set the variable
-                if(bgm) bgm.muted = isMuted;
+                if (bgm) bgm.muted = isMuted;
             });
         }
 
@@ -1225,25 +1630,179 @@
             }
         }
 
+        // --- Language Control Logic ---
+        function setLangControlVisible(visible) {
+            if (!langControl || !toggleLangBtn) return;
+            if (visible) {
+                langControl.classList.remove('opacity-0', 'pointer-events-none');
+                toggleLangBtn.disabled = false;
+            } else {
+                langControl.classList.add('opacity-0', 'pointer-events-none');
+                toggleLangBtn.disabled = true;
+            }
+        }
+
+        function applyLanguage(lang) {
+            currentLang = lang;
+            document.documentElement.lang = lang;
+            if (messageText) messageText.dataset.lang = lang;
+
+            const isEn = lang === 'en';
+            if (messageJa) messageJa.hidden = isEn;
+            if (messageEn) messageEn.hidden = !isEn;
+
+            if (toggleLangBtn) {
+                toggleLangBtn.textContent = isEn ? 'Japanese' : 'English';
+                toggleLangBtn.setAttribute(
+                    'aria-label',
+                    isEn ? '日本語に切り替え' : 'Switch to English'
+                );
+            }
+        }
+
+        if (toggleLangBtn) {
+            toggleLangBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                if (isAnimating) return;
+                const nextLang = currentLang === 'ja' ? 'en' : 'ja';
+                switchLanguage(nextLang);
+            });
+        }
+
         // --- Event Listeners ---
         loginBtn.addEventListener('click', () => {
-             startExperience();
+            startExperience();
         });
 
-        // --- Animation Sequence ---
+        // --- Reusable Open Animation Sequence ---
+        function runOpenSequence(initialDelay = 0) {
+            isAnimating = true;
+
+            // 1. Fly in Envelope (2.5s)
+            scheduleStep(() => {
+                envelope.classList.add('animate-in');
+            }, initialDelay);
+
+            // 2. Fade Out Seal (Wait for envelope to arrive: +2500ms, duration 1.0s)
+            scheduleStep(() => {
+                if (seal) seal.classList.add('fade-out');
+            }, initialDelay + 2500);
+
+            // 3. Open Flap (After seal fades: +3500ms, duration 0.8s)
+            scheduleStep(() => {
+                flap.classList.add('open');
+            }, initialDelay + 3500);
+
+            // 4. Pull out Card (+4500ms, duration 2.5s)
+            scheduleStep(() => {
+                cardContainer.classList.add('pulled-out');
+            }, initialDelay + 4500);
+
+            // Wait for pull out to finish (+7000ms)
+            scheduleStep(() => {
+                // Temporarily disable transition to prevent Safari from interpolating from base state
+                cardContainer.style.transition = 'none';
+
+                cardContainer.classList.remove('pulled-out');
+                cardContainer.classList.add('interactive');
+
+                // Force reflow
+                void cardContainer.offsetWidth;
+
+                // Restore transition
+                cardContainer.style.transition = '';
+            }, initialDelay + 7000);
+
+            // 5. Open Card (+7500ms, duration 2.5s; inner content fades in at +2.6s)
+            scheduleStep(() => {
+                if (!isCardOpen) {
+                    toggleCard();
+                }
+            }, initialDelay + 7500);
+
+            // 6. Reveal language switch button as letter content fades in (+10100ms)
+            scheduleStep(() => {
+                isAnimating = false;
+                setLangControlVisible(true);
+            }, initialDelay + 10100);
+        }
+
+        // --- Language Switch Sequence (Put back -> Lift up -> Replay from start) ---
+        function switchLanguage(nextLang) {
+            clearScheduledSteps();
+            isAnimating = true;
+            setLangControlVisible(false);
+
+            // 1. Close card if currently open (2.5s)
+            let closeDelay = 300;
+            if (isCardOpen) {
+                toggleCard();
+                closeDelay = 2700;
+            }
+
+            // 2. Slide card back into envelope (2.5s)
+            scheduleStep(() => {
+                cardContainer.classList.remove('interactive');
+                cardContainer.classList.add('putting-back');
+            }, closeDelay);
+
+            // 3. Settle card inside envelope pocket
+            scheduleStep(() => {
+                cardContainer.style.transition = 'none';
+                cardContainer.classList.remove('putting-back');
+                void cardContainer.offsetWidth;
+                cardContainer.style.transition = '';
+            }, closeDelay + 2500);
+
+            // 4. Close envelope flap (0.8s)
+            scheduleStep(() => {
+                flap.classList.remove('open');
+            }, closeDelay + 2800);
+
+            // 5. Lift envelope up out of viewport (2.5s)
+            scheduleStep(() => {
+                envelope.classList.remove('animate-in');
+                envelope.classList.add('animate-out');
+            }, closeDelay + 4000);
+
+            // 6. Swap language & reset off-screen envelope + wax seal
+            scheduleStep(() => {
+                applyLanguage(nextLang);
+
+                envelope.style.transition = 'none';
+                envelope.classList.remove('animate-out');
+                void envelope.offsetWidth;
+                envelope.style.transition = '';
+
+                if (seal) {
+                    seal.style.transition = 'none';
+                    seal.classList.remove('fade-out');
+                    void seal.offsetWidth;
+                    seal.style.transition = '';
+                }
+            }, closeDelay + 6600);
+
+            // 7. Replay full opening animation from start
+            scheduleStep(() => {
+                runOpenSequence(0);
+            }, closeDelay + 7100);
+        }
+
+        // --- Initial Animation Sequence ---
         function startExperience() {
             const overlay = document.getElementById('login-overlay');
-            
+            applyLanguage('ja');
+            setLangControlVisible(false);
+            clearScheduledSteps();
+
             // 1. Fade out Login Overlay smoothly
-            // Ensure transition class is present (it is in CSS: transition: opacity 1s)
-            // We'll extend duration slightly for elegance if needed via inline or rely on CSS
             overlay.style.transition = 'opacity 1.5s ease-in-out';
             overlay.style.opacity = '0';
-            
+
             // Remove from DOM after fade completes
-            setTimeout(() => {
+            scheduleStep(() => {
                 overlay.style.display = 'none';
-                
+
                 // Show Sound Control after overlay is gone
                 soundControl.classList.remove('opacity-0', 'pointer-events-none');
             }, 1500);
@@ -1253,9 +1812,9 @@
                 bgm.volume = 0.5;
                 // Apply the preference set on landing page
                 bgm.muted = isMuted;
-                
+
                 // Sync persistent icon
-                updateSoundIcon(); // Changed from updatePersistentSoundIcon to updateSoundIcon
+                updateSoundIcon();
 
                 bgm.play().then(() => {
                     // Playback started
@@ -1263,52 +1822,12 @@
                     console.log("Audio play failed", error);
                     isMuted = true;
                     bgm.muted = true;
-                    updateSoundIcon(); // Changed from updatePersistentSoundIcon to updateSoundIcon
+                    updateSoundIcon();
                 });
             }
 
-            // 2. Fly in Envelope (Wait for overlay to fade out completely + pause)
-            // Overlay fade: 1500ms. Enter envelope at 2000ms.
-            setTimeout(() => {
-                envelope.classList.add('animate-in');
-            }, 2000);
-
-            // 3. Fade Out Seal (Wait for envelope to arrive 2000+2500=4500)
-            setTimeout(() => {
-                if(seal) seal.classList.add('fade-out');
-            }, 4500);
-
-            // 4. Open Flap (After seal fades)
-            // Wait 1s for fade (4500+1000=5500)
-            setTimeout(() => {
-                flap.classList.add('open');
-            }, 5500);
-
-            // 5. Pull out Card
-            // Shifted by +500ms from previous 6000
-            setTimeout(() => {
-                cardContainer.classList.add('pulled-out');
-            }, 6500);
-
-            // Wait for pull out to finish (6500 start + 2500 duration = 9000ms total)
-            setTimeout(() => {
-                // Temporarily disable transition to prevent Safari from interpolating from base state
-                cardContainer.style.transition = 'none';
-                
-                cardContainer.classList.remove('pulled-out');
-                cardContainer.classList.add('interactive');
-                
-                // Force reflow
-                void cardContainer.offsetWidth;
-                
-                // Restore transition
-                cardContainer.style.transition = '';
-            }, 9000);
-
-            // 6. Open Card (First Time)
-            setTimeout(() => {
-                toggleCard();
-            }, 9500);  
+            // 2. Fly in Envelope (Wait for overlay to fade out completely + pause = 2000ms)
+            runOpenSequence(2000);
         }
 
         // --- Card Interaction ---
@@ -1324,6 +1843,7 @@
 
         // Click handler for card
         cardContainer.addEventListener('click', (e) => {
+            if (isAnimating) return;
             // Only allow interaction if the card is ready (has interactive class)
             // or if we clicked while it was already open/transitioning
             if (cardContainer.classList.contains('interactive') || cardContainer.classList.contains('card-open')) {
@@ -1342,10 +1862,10 @@
             // Mobile Optimization: Lower resolution on small screens
             const isMobile = window.innerWidth < 768;
             const dpr = isMobile ? 0.5 : 1; // Lower density for mobile
-            
+
             width = canvas.width = window.innerWidth * dpr;
             height = canvas.height = window.innerHeight * dpr;
-            
+
             // Adjust scale logic if needed, but for snow just mapping coordinate space is enough
             // We might need to scale context if we wanted exact 1:1 match, but for snow randomness it's fine.
             // Actually, to keep particles looking same size relative to screen, we need to account for this.
@@ -1359,7 +1879,7 @@
             reset() {
                 this.x = Math.random() * width;
                 this.y = Math.random() * -height;
-                this.speed = Math.random() * 1 + 1; 
+                this.speed = Math.random() * 1 + 1;
                 this.size = Math.random() * 2 + 1;
                 this.drift = Math.random() * 1 - 0.5;
             }
@@ -1369,7 +1889,7 @@
                 if (this.y > height) this.reset();
             }
             draw() {
-                ctx.fillStyle = 'rgba(255, 255, 255, 0.8)';
+                ctx.fillStyle = 'rgba(255, 255, 255, 0.88)';
                 ctx.beginPath();
                 ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
                 ctx.fill();
@@ -1409,28 +1929,28 @@
 
         window.addEventListener('resize', resize);
         initSnow();
-        
+
         // --- Bokeh Effect ---
         function initBokeh() {
             const container = document.getElementById('bokeh-container');
             // Mobile Optimization: Fewer particles
             const isMobile = window.innerWidth < 768;
-            const lightCount = isMobile ? 15 : 35; 
+            const lightCount = isMobile ? 15 : 35;
 
             for (let i = 0; i < lightCount; i++) {
                 const light = document.createElement('div');
                 light.classList.add('bokeh-light');
-                
+
                 // Random Size (Increased as requested)
                 const size = Math.random() * 180 + 80; // 80px to 260px
                 light.style.width = `${size}px`;
                 light.style.height = `${size}px`;
-                
+
                 // Random Position (Wider range to act as background)
                 // Allow spawning slight off-screen for better coverage
                 light.style.left = `${Math.random() * 120 - 10}%`;
                 light.style.top = `${Math.random() * 120 - 10}%`;
-                
+
                 // Random Color Variant (Warm golds/whites)
                 const hue = Math.random() < 0.5 ? '255, 255, 255' : '255, 223, 150'; // White or Warm Gold
                 light.style.background = `radial-gradient(circle, rgba(${hue}, 0.3) 0%, rgba(${hue}, 0) 70%)`;
@@ -1438,7 +1958,7 @@
                 // Random Animation Delays/Duration to avoid sync
                 light.style.animationDuration = `${Math.random() * 20 + 15}s, ${Math.random() * 6 + 4}s`; // float, twinkle durations
                 light.style.animationDelay = `${Math.random() * -20}s, ${Math.random() * -10}s`;
-                
+
                 container.appendChild(light);
             }
         }
@@ -1446,4 +1966,5 @@
 
     </script>
 </body>
+
 </html>
