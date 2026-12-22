@@ -1321,7 +1321,7 @@
         <!-- Language Switch Control (Shown when letter opens) -->
         <div id="lang-control" class="opacity-0 pointer-events-none transition-opacity duration-1000">
             <button id="toggle-lang-btn" type="button" aria-label="Switch to English" disabled>
-                ENG
+                English
             </button>
         </div>
 
@@ -1652,7 +1652,7 @@
             if (messageEn) messageEn.hidden = !isEn;
 
             if (toggleLangBtn) {
-                toggleLangBtn.textContent = isEn ? 'JPN' : 'ENG';
+                toggleLangBtn.textContent = isEn ? 'Japanese' : 'English';
                 toggleLangBtn.setAttribute(
                     'aria-label',
                     isEn ? '日本語に切り替え' : 'Switch to English'
